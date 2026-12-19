@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+"""Track recognition companion for JES. No daemon and no microphone fallback."""
+import argparse
+import hashlib
+import wave
+import math
+from array import array
+import track_fingerprint as fp
+import track_providers as providers
+import contextlib
+import json
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unicodedata
+from urllib.parse import urlencode
+
+SC = "https://soundcloud.com/search/sounds"
+AUDIO = {".aac", ".aiff", ".alac", ".flac", ".m4a", ".mp3", ".oga", ".ogg", ".opus", ".wav", ".wma"}
+
+class TrackError(Exception):
+    pass
+
+class SilentInput(TrackError):
+    pass
+
+def binary(name):
+    sibling = Path(__file__).resolve().with_name(name + "-backend")
+    target = str(sibling) if sibling.is_file() and os.access(sibling, os.X_OK) else shutil.which(name)
+    if not target:
+        raise TrackError(f"Нет {name} в PATH." + (" Для теста: nix shell nixpkgs#songrec." if name == "songrec" else ""))
+    return target
+
+def run(name, *args, timeout=30):
+    try:
+        p = subprocess.run([binary(name), *args], capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        raise TrackError(f"{name}: истекло время ожидания.") from e
+    if p.returncode:
+        # Child stderr may contain control codes or personal paths.
+        raise TrackError(f"{name}: не удалось выполнить операцию (код {p.returncode}).")
+    return p.stdout
+
+def clean(value):
+    if not isinstance(value, str):
+        return ""
+    return " ".join("".join(c if c.isprintable() else " " for c in value).split())[:240]
+
+def norm(value):
+    return "".join(c for c in unicodedata.normalize("NFKC", value).casefold() if c.isalnum())
+
+def sc_url(artist, title):
+    return SC + "?" + urlencode({"q": f"{artist} {title}".strip()})
+
+def parse_song(payload):
+    if not isinstance(payload, dict) or not isinstance(payload.get("track"), dict):
+        return None
+    track = payload["track"]
+    title = clean(track.get("title"))
+    artist = clean(track.get("subtitle"))
+    return (artist, title) if title else None
+
+@contextlib.contextmanager
+def database(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with contextlib.closing(sqlite3.connect(path, timeout=5)) as db, db:
+        db.executescript("""
+        CREATE TABLE IF NOT EXISTS tracks(
+            key TEXT PRIMARY KEY, artist TEXT NOT NULL, title TEXT NOT NULL,
+            detections INTEGER NOT NULL DEFAULT 1, seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+        CREATE TABLE IF NOT EXISTS local_files(
+            path TEXT PRIMARY KEY, artist TEXT NOT NULL, title TEXT NOT NULL, key TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS local_track_key ON local_files(key);
+        """)
+        fp.schema(db)
+        yield db
+
+def track_key(artist, title):
+    return norm(artist) + "|" + norm(title)
+
+def register(db, artist, title):
+    db.execute("""INSERT INTO tracks(key,artist,title) VALUES(?,?,?)
+                ON CONFLICT(key) DO UPDATE SET artist=excluded.artist, title=excluded.title,
+                detections=detections+1, seen_at=CURRENT_TIMESTAMP""",
+               (track_key(artist, title), artist, title))
+
+def lookup(db, artist, title):
+    row=db.execute("SELECT path FROM fp_history_path WHERE key=?",(track_key(artist,title),)).fetchone()
+    if row and Path(row[0]).is_file():
+        return [row[0]]
+    # No title-only matches: alternate versions and covers are common.
+    if not norm(artist):
+        return []
+    return [p for (p,) in db.execute("SELECT path FROM local_files WHERE key=? ORDER BY path",
+                                    (track_key(artist, title),)) if Path(p).is_file()]
+
+def index_path(db, root):
+    root = root.expanduser().resolve(strict=True)
+    if not root.is_dir():
+        raise TrackError("Укажи папку с музыкой.")
+    count, missing = 0, 0
+    for parent, directories, names in os.walk(root, followlinks=False):
+        directories[:] = sorted(d for d in directories if not d.startswith("."))
+        for name in sorted(names):
+            p = Path(parent) / name
+            if name.startswith(".") or p.suffix.lower() not in AUDIO or p.is_symlink() or not p.is_file():
+                continue
+            try:
+                raw = run("ffprobe", "-v", "error", "-protocol_whitelist", "file,pipe", "-show_entries", "format_tags=artist,title",
+                          "-of", "json", str(p), timeout=12)
+                tags = {k.casefold(): clean(v) for k, v in json.loads(raw).get("format", {}).get("tags", {}).items()}
+                artist, title = tags.get("artist", ""), tags.get("title", "")
+                if not norm(artist) or not norm(title):
+                    missing += 1
+                    continue
+            except (TrackError, ValueError):
+                missing += 1
+                continue
+            db.execute("INSERT OR REPLACE INTO local_files(path,artist,title,key) VALUES(?,?,?,?)",
+                       (str(p), artist, title, track_key(artist, title)))
+            count += 1
+    return {"indexed": count, "without_tags_or_unreadable": missing}
+
+def capture(output, seconds):
+    sink = run("pactl", "get-default-sink", timeout=5).strip()
+    if not sink or any(c.isspace() for c in sink):
+        raise TrackError("Не нашёл активный выход PipeWire/PulseAudio.")
+    try:
+        sources = json.loads(run("pactl", "--format=json", "list", "sources", timeout=5))
+    except ValueError as e:
+        raise TrackError("Не удалось прочитать список источников.") from e
+    monitor = next((s.get("name") for s in sources if s.get("name") == sink + ".monitor"), None)
+    if not monitor:
+        raise TrackError("У активного выхода нет monitor. Микрофон не использован.")
+    run("ffmpeg", "-nostdin", "-v", "error", "-f", "pulse", "-i", monitor,
+        "-t", str(seconds), "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(output),
+        timeout=seconds + 12)
+
+def index_audio(db,root):
+    root=root.expanduser().resolve(strict=True)
+    if not root.is_dir():
+        raise TrackError("Укажи папку с музыкой.")
+    ff=binary("ffmpeg")
+    binary("ffprobe")
+    counts={"indexed":0,"unchanged":0,"skipped":0}
+    for base,dirs,files in os.walk(root,followlinks=False):
+        dirs[:]=sorted(d for d in dirs if not d.startswith("."))
+        for name in sorted(files):
+            path=Path(base)/name
+            if name.startswith(".") or path.suffix.lower() not in AUDIO or path.is_symlink() or not path.is_file():
+                continue
+            db.execute("SAVEPOINT one_track")
+            try:
+                raw=run("ffprobe","-v","error","-protocol_whitelist","file,pipe","-show_entries",
+                        "format_tags=artist,title","-of","json",str(path),timeout=12)
+                tags={k.casefold():clean(v) for k,v in json.loads(raw).get("format",{}).get("tags",{}).items()}
+                a,t=tags.get("artist",""),tags.get("title","") or clean(path.stem)
+                counts[fp.add(db,ff,path,a,t)]+=1
+            except (TrackError,OSError,ValueError):
+                db.execute("ROLLBACK TO one_track")
+                counts["skipped"]+=1
+            finally:
+                db.execute("RELEASE one_track")
+    return counts
+
+def signal_quality(clip):
+    with wave.open(str(clip)) as w:
+        if w.getsampwidth()!=2 or w.getnchannels()!=1:
+            raise TrackError("Неожиданный формат записанного звука.")
+        rate=w.getframerate()
+        frames=w.getnframes()
+        active=0
+        loudest=0.0
+        while raw:=w.readframes(rate//4):
+            pcm=array("h",raw)
+            if sys.byteorder!="little":
+                pcm.byteswap()
+            rms=math.sqrt(sum(x*x for x in pcm)/max(1,len(pcm)))/32768
+            loudest=max(loudest,rms)
+            if rms>=0.001: # -60 dBFS; not a music classifier
+                active+=len(pcm)
+        return {"seconds":round(frames/rate,2),"audible_seconds":round(active/rate,2),
+                "loudest_quarter_dbfs":round(20*math.log10(max(loudest,1e-8)),1)}
+
+def make_clip(clip,file,seconds,at):
+    if file is None:
+        capture(clip,seconds)
+    else:
+        file=file.expanduser().resolve(strict=True)
+        if not file.is_file():
+            raise TrackError("Для распознавания нужен файл, не папка.")
+        run("ffmpeg","-nostdin","-v","error","-protocol_whitelist","file,pipe",
+            "-ss",str(at),"-i",str(file),"-t",str(seconds),"-ac","1","-ar","16000",
+            "-c:a","pcm_s16le",str(clip))
+    sample=signal_quality(clip)
+    if sample["seconds"]<2:
+        raise TrackError("Записалось меньше двух секунд.")
+    if sample["audible_seconds"]<1.5:
+        raise SilentInput("На выходе тишина или почти нет звука.")
+    return sample
+
+def recognize(db, args):
+    settings=None
+    if args.provider=="songrec":
+        binary("songrec")
+    elif args.provider in ("audd","acrcloud"):
+        settings=providers.config(args.provider) # fail before audio if unconfigured
+    elif args.cmd=="listen" and not db.execute("SELECT 1 FROM fp_recording LIMIT 1").fetchone():
+        return {"status":"index_empty"},4
+    with tempfile.TemporaryDirectory(prefix="jes-track-id-") as work:
+        clip=Path(work)/"clip.wav"
+        sample=make_clip(clip,args.file,args.seconds,args.at)
+        if args.cmd=="probe":
+            return {"status":"capture_ok","sample":sample},0
+        if args.provider=="offline":
+            hit=fp.match(db,binary("ffmpeg"),clip,args.seconds)
+            if not hit:
+                return {"status":"no_match","provider":"offline","sample":sample},2
+        else:
+            if args.provider=="songrec":
+                try:
+                    pair=parse_song(json.loads(run("songrec","audio-file-to-recognized-song",str(clip))))
+                except (ValueError,TrackError) as e:
+                    raise providers.ProviderError("SongRec: сетевой запрос завершился ошибкой.") from e
+            else:
+                pair=providers.request(args.provider,settings,clip)
+            if not pair or not clean(pair[1]):
+                return {"status":"no_match","provider":args.provider,"sample":sample},2
+            hit={"artist":clean(pair[0]),"title":clean(pair[1])}
+        return {"status":"match","provider":args.provider,"sample":sample,**hit},0
+
+def histories(db):
+    return db.execute("""SELECT artist,title,detections,seen_at FROM tracks
+                         ORDER BY seen_at DESC, rowid DESC LIMIT 20""").fetchall()
+
+def launch(target):
+    subprocess.Popen([binary("xdg-open"),target],stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+
+def native_panel():
+    """Private, one-request Jwindow adapter; stdout contains render data only."""
+    data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    status = "Готов к распознаванию"
+    selected = None
+
+    def emit(rows):
+        for row in rows:
+            row["text"] = row["text"].encode("utf-8")[:384].decode("utf-8", "ignore")
+        print(json.dumps({"rows":rows},ensure_ascii=False))
+
+    def item_id(artist, title):
+        return hashlib.sha256(json.dumps([artist,title]).encode()).hexdigest()[:24]
+
+    def helper(*args):
+        return subprocess.run([sys.executable,str(Path(__file__).resolve()),*args],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True, timeout=22)
+
+    try:
+        job=json.loads(sys.stdin.buffer.read(65536))
+        if not isinstance(job,dict) or job.get("panel")!="tracks":
+            raise ValueError("unexpected panel")
+        action=job.get("action","")
+        if not isinstance(action,str):
+            raise ValueError("unexpected action")
+        if action in ("listen","probe"):
+            result=helper("listen") if action=="listen" else helper("probe","--seconds","5")
+            states={2:"Звук есть. Совпадений нет",3:"Тишина или слишком тихо",
+                    4:"Нет индекса. Сначала выполни index-audio",
+                    5:"Онлайн-сервис не настроен или недоступен"}
+            if result.returncode==0:
+                if action=="listen":
+                    match=json.loads(result.stdout)
+                    selected=item_id(match["artist"], match["title"])
+                status="Найдено в локальном индексе" if action=="listen" else "Звук с выхода есть"
+            else:
+                status=states.get(result.returncode,"Ошибка захвата или распознавания")
+                if result.returncode==1 and "monitor" in result.stderr:
+                    status="Нет monitor у выхода. Микрофон не использован."
+                elif result.returncode==1 and "Нет " in result.stderr:
+                    status=result.stderr.strip()
+        mode, sep, key=action.partition(".")
+        if sep and mode in ("select","sc","local"):
+            selected=key
+        with database(data_home / "jes-track-id/history.sqlite3") as db:
+            recent=histories(db)
+            entries=[(item_id(a,t),a,t,count) for a,t,count,_ in recent]
+            row=next((it for it in entries if it[0]==selected),None)
+            if row is None:
+                if sep and mode in ("sc","local"):
+                    status="Трек больше не найден в истории"
+                row=entries[0] if entries else None
+            elif mode in ("sc","local"):
+                _,artist,title,_=row
+                try:
+                    if mode=="local":
+                        paths=lookup(db,artist,title)
+                        if len(paths)!=1:
+                            raise TrackError("Нет единственной локальной копии")
+                        launch(paths[0])
+                        status="Открываю локальный файл"
+                    else:
+                        launch(sc_url(artist,title))
+                        status="Открываю поиск в SoundCloud"
+                except (TrackError,OSError) as exc:
+                    status=f"Не удалось открыть: {exc}"
+            rows=[{"text":status},{"text":"Офлайн-поиск","action":"listen"},
+                  {"text":"Проверить звук","action":"probe"}]
+            if row:
+                key,artist,title,_=row
+                rows.extend([{"text":artist+" · "+title if artist else title},
+                             {"text":"SoundCloud","action":"sc."+key}])
+                if len(lookup(db,artist,title))==1:
+                    rows.append({"text":"Локальный файл","action":"local."+key})
+            rows.append({"text":"История" if entries else "История пока пуста"})
+            for key,artist,title,_ in entries[:16]:
+                label=artist+" · "+title if artist else title
+                rows.append({"text":label,"action":"select."+key})
+            emit(rows)
+    except subprocess.TimeoutExpired:
+        emit([{"text":"Track ID: истекло время ожидания."},
+              {"text":"Обновить","action":"refresh"}])
+    except (OSError,ValueError,TypeError,KeyError,sqlite3.Error,TrackError) as exc:
+        emit([{"text":"Track ID: "+str(exc)},{"text":"Обновить","action":"refresh"}])
+    return 0
+
+
+def main():
+    os.umask(0o077)
+    if sys.argv[1:] == ["panel"]:
+        return native_panel()
+    xdg = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--db", type=Path, default=xdg / "jes-track-id/history.sqlite3")
+    commands = p.add_subparsers(dest="cmd", required=True)
+    for sub in ("listen","probe"):
+        rec=commands.add_parser(sub,help="Офлайн-поиск по отпечатку" if sub=="listen" else "Проверка уровня звука без сети")
+        rec.add_argument("--file",type=Path,help="Локальный аудиофайл вместо выхода")
+        rec.add_argument("--seconds",type=int,choices=range(5,16),default=10,metavar="5–15")
+        rec.add_argument("--at",type=float,default=0,help="Смещение для файла в секундах")
+        if sub=="listen":
+            rec.add_argument("--provider",choices=("offline","audd","acrcloud","songrec"),default="offline")
+        else:
+            rec.set_defaults(provider="offline")
+    commands.add_parser("history",help="Последние распознанные треки")
+    commands.add_parser("index",help="Индекс тегов указанной папки").add_argument("root",type=Path)
+    commands.add_parser("index-audio",help="Построить офлайн-индекс из выбранной папки").add_argument("root",type=Path)
+    play = commands.add_parser("play-local", help="Открыть локальную копию по тегам")
+    play.add_argument("artist")
+    play.add_argument("title")
+    commands.add_parser("open-soundcloud").add_argument("url")
+    args = p.parse_args()
+    try:
+        if args.cmd=="open-soundcloud":
+            if not args.url.startswith(SC+"?q="):
+                raise TrackError("Ожидалась ссылка на поиск SoundCloud.")
+            launch(args.url)
+            return 0
+        if args.cmd == "index":
+            binary("ffprobe")
+        with database(args.db.expanduser()) as db:
+            if args.cmd == "index":
+                print(json.dumps(index_path(db,args.root),ensure_ascii=False))
+            elif args.cmd == "index-audio":
+                print(json.dumps(index_audio(db,args.root),ensure_ascii=False))
+            elif args.cmd in ("listen","probe"):
+                hit,code=recognize(db,args)
+                if hit["status"]=="match":
+                    a,t=hit["artist"],hit["title"]
+                    register(db,a,t)
+                    if hit.get("path"):
+                        db.execute("INSERT OR REPLACE INTO fp_history_path(key,path) VALUES(?,?)",
+                                   (track_key(a,t),hit["path"]))
+                    hit.update(soundcloud_search=sc_url(a,t),local_tag_matches=lookup(db,a,t))
+                print(json.dumps(hit,ensure_ascii=False))
+                if code:
+                    return code
+            elif args.cmd == "history":
+                print(json.dumps([{"artist":a,"title":t,"detections":n,"last_seen_utc":seen,
+                                   "soundcloud_search":sc_url(a,t),"local_tag_matches":lookup(db,a,t)}
+                                  for a,t,n,seen in histories(db)], ensure_ascii=False, indent=2))
+            elif args.cmd == "play-local":
+                matches = lookup(db,args.artist,args.title)
+                if len(matches) != 1:
+                    raise TrackError("Нужна ровно одна локальная копия. Совпадений: " + str(len(matches)))
+                launch(matches[0])
+        return 0
+    except SilentInput as e:
+        print(json.dumps({"status":"silence","error":str(e)},ensure_ascii=False))
+        return 3
+    except providers.ProviderError as e:
+        print(json.dumps({"status":"provider_unavailable","error":str(e)},ensure_ascii=False))
+        return 5
+    except (TrackError,OSError,sqlite3.Error,ValueError,ImportError) as e:
+        print(f"Track ID: {e}", file=sys.stderr)
+        return 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

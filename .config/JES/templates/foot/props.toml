@@ -1,0 +1,4 @@
+enabled = true
+file = "foot.ini"
+outputs = ["~/.local/state/JES_external/current/foot.ini"]
+after-load = ["/run/current-system/sw/bin/python3", "./foot-theme-hotload.py"]

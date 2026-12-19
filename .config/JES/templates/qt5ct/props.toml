@@ -1,0 +1,3 @@
+enabled = true
+file = "qt5ct-spectralium.conf"
+outputs = ["~/.local/state/JES_external/current/qt5ct-spectralium.conf", "~/.config/qt5ct/colors/spectralium.conf"]

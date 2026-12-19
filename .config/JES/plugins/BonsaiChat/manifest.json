@@ -1,0 +1,10 @@
+{
+  "api_version": "1.0.0",
+  "plugin_version": "1.0",
+  "name": "Bonsai Chat",
+  "uuid": "b658671d-e9e1-4b98-88e5-f632e72ffe83",
+  "api_request": [
+    "jwindow"
+  ],
+  "main_source": "panel.so"
+}

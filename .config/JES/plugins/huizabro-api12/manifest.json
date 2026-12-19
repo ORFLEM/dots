@@ -1,0 +1,13 @@
+{
+  "api_version": "1.2.0",
+  "plugin_version": "1.0",
+  "name": "huizabro-api12",
+  "api_request": [
+    "jwindow",
+    "bar",
+    "osd",
+    "popup_input"
+  ],
+  "main_source": "jwindow.facet",
+  "uuid": "0b847cb9-20b2-43a7-96ca-e352b421b7de"
+}

@@ -1,0 +1,29 @@
+colorscheme hex_steel
+declare-option -hidden bool jes_follow_spectralium true
+
+# Relative line numbers
+try %{ remove-highlighter global/number_lines }
+add-highlighter global/number_lines number-lines -relative -hlcursor
+
+# Mouse
+set-option global ui_options ncurses_enable_mouse=true
+
+# Automatic documentation
+set-option global autoinfo command|onkey|normal
+
+# Auto-save when leaving insert mode
+hook global ModeChange pop:insert:normal %{
+    try %{ write }
+}
+
+# Auto-save when leaving a buffer
+hook global WinDisplay .* %{
+    try %{ write-all }
+}
+
+set-option global tabstop 4
+set-option global indentwidth 4
+
+map global user y '<a-|>wl-copy<ret>'
+map global user p '<a-!>wl-paste -n<ret>'
+map global user P '!wl-paste -n<ret>'

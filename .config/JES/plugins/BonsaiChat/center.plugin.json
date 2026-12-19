@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "enabled": true,
+  "permissions": [
+    "jwindow.open"
+  ],
+  "tiles": [
+    {
+      "id": "launcher",
+      "title": "Bonsai Chat",
+      "source": "center.facet",
+      "view": "Launcher",
+      "colSpan": 2,
+      "rowSpan": 2,
+      "order": 20
+    }
+  ],
+  "name": "Bonsai Chat",
+  "uuid": "b658671d-e9e1-4b98-88e5-f632e72ffe83",
+  "api_version": "1.0.0"
+}

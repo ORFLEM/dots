@@ -1,0 +1,3 @@
+enabled = true
+file = "spectralium.theme.css"
+outputs = ["~/.config/equibop/themes/spectralium.theme.css"]

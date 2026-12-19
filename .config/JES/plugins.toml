@@ -1,0 +1,33 @@
+# VW plugin entries are disabled by default; review them before enabling.
+
+[plugin."huizabro"]
+uuid = "cc2933ab-15bd-42ae-9ec1-024794e13229"
+active = false
+"osd" = false
+"view" = "jwindow"
+"tileLabel" = "hello from config"
+"tileSize" = 38
+"tileBg" = "#ff66aa"
+
+[plugin."huizabro-api12"]
+uuid = "0b847cb9-20b2-43a7-96ca-e352b421b7de"
+active = false
+"popup_input" = true
+"osd" = true
+
+[plugin."jes-track-id"]
+uuid = "52b8b47d-6765-44fc-88a5-6727f00d4b9b"
+active = false
+
+[plugin."Bonsai Chat"]
+uuid = "b658671d-e9e1-4b98-88e5-f632e72ffe83"
+active = false
+"search_backend" = "tavily"
+"llm_timeout" = 300
+"context_max_tokens" = 32000
+"memory_budget" = 600
+"summary_budget" = 400
+"ttl_user_fact_days" = 30
+"ttl_project_fact_days" = 7
+"ttl_episode_base_days" = 7
+"ttl_episode_surprise_multiplier" = 3.0

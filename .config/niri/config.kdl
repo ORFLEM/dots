@@ -8,16 +8,8 @@ spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPL
 // systemctl import-environment обычно происходит автоматически в NixOS, но можно оставить
 spawn-at-startup "sh" "-c" "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
 
-spawn-at-startup "openrgb" "--profile" "orflem"
-spawn-at-startup "fcitx5" "-d" "--replace"
 spawn-at-startup "mpd-mpris"
-
-spawn-at-startup "zen-beta"
-spawn-at-startup "telegram-desktop"
-spawn-at-startup "qbittorrent-nox"
-spawn-at-startup "foot" "rmpc"
-
-spawn-at-startup "qs" "-d"
+spawn-at-startup "jes-cli" "start-daemon"
 
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
@@ -180,8 +172,8 @@ binds {
     Control+Slash { spawn "playerctl" "play-pause"; }
     Control+period { spawn "playerctl" "next"; }
     Control+comma { spawn "playerctl" "previous"; }
-    Alt+Prior { spawn-sh "/.config/quickshell/scripts/birghtness.sh change-up"; }
-    Alt+Next { spawn-sh "~/.config/quickshell/scripts/birghtness.sh change-down"; }
+    Alt+Prior { spawn "jes-cli" "brightness-up"; }
+    Alt+Next { spawn "jes-cli" "brightness-down"; }
 
     // Выход и управление
     Mod+Shift+E { quit; }

@@ -1,0 +1,43 @@
+/* Spectralium: Firefox chrome only; websites are not styled. */
+:root {
+  --jes-bg1: {{ background1.hex }};
+  --jes-bg2: {{ backgroundAlt1.hex }};
+  --jes-text: {{ font.hex }};
+  --jes-accent: {{ accent.hex }};
+  --jes-selection: {{ selection.hex }};
+  --jes-selection-ink: {{ selectionInk.hex }};
+  --toolbox-background-color: var(--jes-bg2) !important;
+  --toolbox-background-color-inactive: var(--jes-bg2) !important;
+  --toolbox-text-color: var(--jes-text) !important;
+  --toolbox-text-color-inactive: var(--jes-text) !important;
+  --toolbar-bgcolor: var(--jes-bg1) !important;
+  --toolbar-color: var(--jes-text) !important;
+  --arrowpanel-background: var(--jes-bg2) !important;
+  --arrowpanel-color: var(--jes-text) !important;
+}
+#navigator-toolbox {
+  background-color: var(--jes-bg2) !important;
+  color: var(--jes-text) !important;
+}
+#nav-bar, #PersonalToolbar {
+  background-color: var(--jes-bg1) !important;
+  color: var(--jes-text) !important;
+}
+#tabbrowser-tabs {
+  --tab-background-color-selected: var(--jes-selection) !important;
+  --tab-text-color-selected: var(--jes-selection-ink) !important;
+  --tab-border-color-accent: var(--jes-accent) !important;
+}
+.tabbrowser-tab[selected] .tab-background {
+  background-color: var(--jes-selection) !important;
+}
+.tabbrowser-tab[selected] .tab-label {
+  color: var(--jes-selection-ink) !important;
+}
+#urlbar {
+  --urlbar-background-color: var(--jes-bg2) !important;
+  --urlbar-background-color-focus: var(--jes-bg2) !important;
+  --toolbar-field-text-color: var(--jes-text) !important;
+  --toolbar-field-text-color-focus: var(--jes-text) !important;
+  --toolbar-field-border-color-focus: var(--jes-accent) !important;
+}

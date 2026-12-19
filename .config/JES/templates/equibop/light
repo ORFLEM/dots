@@ -1,0 +1,83 @@
+/**
+ * @name Spectralium
+ * @description Local JES palette for Equibop. Follows the active Spectralium theme.
+ * @version 1.0.0
+ */
+:root, :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight) {
+  --sp-chat: {{ background1.hex }};
+  --sp-sidebar: {{ backgroundAlt1.hex }};
+  --sp-ink: {{ font.hex }};
+  --sp-accent: {{ accent.hex }};
+  --sp-accent2: {{ accent2.hex }};
+  --sp-accent-ink: {{ fontDark.hex }};
+  --sp-selected: {{ selection.hex }};
+  --sp-selected-ink: {{ selectionInk.hex }};
+  --sp-muted: color-mix(in srgb, var(--sp-ink) 76%, var(--sp-sidebar));
+  --sp-link: color-mix(in srgb, var(--sp-accent) 70%, var(--sp-ink));
+  --sp-hover: color-mix(in srgb, var(--sp-accent2) 16%, var(--sp-sidebar));
+  --sp-raised: color-mix(in srgb, var(--sp-sidebar) 91%, var(--sp-ink));
+  --sp-border: color-mix(in srgb, var(--sp-ink) 17%, transparent);
+
+  --background-base-lowest: var(--sp-sidebar);
+  --background-base-lower: var(--sp-sidebar);
+  --background-base-low: var(--sp-chat);
+  --background-surface-high: var(--sp-raised);
+  --background-surface-higher: var(--sp-raised);
+  --background-surface-highest: var(--sp-raised);
+  --background-mod-subtle: var(--sp-hover);
+  --background-mod-normal: var(--sp-hover);
+  --background-mod-strong: var(--sp-hover);
+  --background-primary: var(--sp-chat);
+  --background-secondary: var(--sp-sidebar);
+  --background-secondary-alt: var(--sp-sidebar);
+  --background-tertiary: var(--sp-sidebar);
+  --background-floating: var(--sp-raised);
+  --background-accent: var(--sp-hover);
+  --background-modifier-hover: var(--sp-hover);
+  --background-modifier-active: var(--sp-hover);
+  --background-modifier-selected: var(--sp-hover);
+  --background-message-hover: color-mix(in srgb, var(--sp-accent2) 9%, transparent);
+  --channeltextarea-background: var(--sp-raised);
+  --input-background: var(--sp-raised);
+  --chat-background: var(--sp-chat);
+  --bg-base-primary: var(--sp-chat);
+  --bg-base-secondary: var(--sp-sidebar);
+  --bg-base-tertiary: var(--sp-sidebar);
+  --border-subtle: var(--sp-border);
+  --border-faint: var(--sp-border);
+  --border-normal: var(--sp-border);
+  --text-default: var(--sp-ink);
+  --text-normal: var(--sp-ink);
+  --text-strong: var(--sp-ink);
+  --header-primary: var(--sp-ink);
+  --header-secondary: var(--sp-muted);
+  --text-muted: var(--sp-muted);
+  --text-secondary: var(--sp-muted);
+  --text-link: var(--sp-link);
+  --channels-default: var(--sp-muted);
+  --interactive-normal: var(--sp-muted);
+  --interactive-hover: var(--sp-ink);
+  --interactive-active: var(--sp-ink);
+  --interactive-text-default: var(--sp-muted);
+  --interactive-text-hover: var(--sp-ink);
+  --interactive-text-active: var(--sp-ink);
+  --interactive-icon-default: var(--sp-muted);
+  --interactive-icon-hover: var(--sp-ink);
+  --interactive-icon-active: var(--sp-ink);
+  --brand-experiment: var(--sp-accent);
+  --brand-500: var(--sp-accent);
+  --brand-560: color-mix(in srgb, var(--sp-accent) 83%, var(--sp-accent-ink));
+  --brand-600: color-mix(in srgb, var(--sp-accent) 72%, var(--sp-accent-ink));
+  --button-filled-brand-background: var(--sp-accent);
+  --button-filled-brand-background-hover: color-mix(in srgb, var(--sp-accent) 89%, var(--sp-accent-ink));
+  --button-filled-brand-text: var(--sp-accent-ink);
+  --control-primary-background-default: var(--sp-accent);
+  --control-primary-background-hover: color-mix(in srgb, var(--sp-accent) 89%, var(--sp-accent-ink));
+  --control-primary-text-default: var(--sp-accent-ink);
+  --focus-primary: var(--sp-accent);
+}
+
+:is(.theme-dark, .theme-light, .theme-darker, .theme-midnight) ::selection {
+  background: var(--sp-selected);
+  color: var(--sp-selected-ink);
+}

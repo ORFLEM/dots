@@ -1,50 +1,106 @@
-# It's Micro, for exit use Ctrl+Q, for save - Ctrl+S
-[settings]
-# wm
-wm = "auto" # or your WM but with a capital letter
-wm_type = "coordinates" # auto (don't work with unregistred WM) | workspaces | coordinates
+# JES config v2
 
-# visual
-animation = 1.0
-spacing = 3
-margins = 3 
-wtw = 6 # spacing for widget to widget
-mainRad = 10 # 0-25
-fontSize = 17
-fontFamily = "Mononoki Nerd Font Propo"
-enable_base16 = false
-do_not_sync_rad = false
-disableCorners = false # disable roundings your monitors
+[window-manager]
+	name = "auto" # auto detects the current window manager.
+	type = "auto" # auto, workspaces or coordinates.
 
-# bar
-barOnTop = true
-minibar = false
-barHeight = 30
-disableCava = false
-nanoPlayer = false # do your player more small
-nanoPlrSize = 200
 
-# launcher
-changeShader = "~/.config/JES/LaunchShaders/rain.frag.qsb"
+[spectralium]
+	animation = 1.0 # 0 disables animations; 1 is normal.
 
-# other
-custom_wallpaper_engine = false
-user_matugen = true
-doNotDisturb = false
-openweather_key = ""
+	spacing = 3 # Gap between items in one container.
+	margins = 3 # Inset from a container edge.
+	wtw = 6 # Gap between separate surfaces.
 
-# plugins
-directory = "~/.config/JES/plugins/"
-enableFolders = false
+	radius = 10 # Corner radius in logical pixels (0–100; shapes clamp to fit).
 
-[[plugin]]
-name = "huizabro"
-active = false
+	font-size = 17
+	font-family = [ "Mononoki Nerd Font Propo" ] # Font families in fallback order.
 
-[[plugin]]
-name = "FlyMyBar"
-active = false
+[dycon]
+	monocolor-icons = ""
+	animated = true
+	transitions = true
 
-[[plugin]]
-name = "JES Tray"
-active = true
+[tengine]
+	style = "classic" # classic | vibrant
+	mode = "auto"     # auto | light | dark
+	contrast = "normal" # normal | high
+
+	user-gen = true # Render local program templates from templates/.
+	enable-base16 = false # Use the manual Base16 palette instead of wallpaper colors.
+
+
+[bar]
+	position = "top" # top, bottom, left or right.
+
+	height = 30 # Bar thickness in logical pixels.
+
+	mini = false
+	mini-size = 1920 # Length of the compact bar.
+
+	cava = true
+	cava-type = "widespect" # stereospec or widespect.
+
+	nano-player = false # Use the compact player in the bar.
+	nano-player-size = 200
+
+	date-format = "dd.MM.yyyy"
+
+	jwindow-button = false # Show the Jwindow shortcut next to the wallpaper button.
+
+
+[wallpaper-engine]
+	enabled = true # Enable both the built-in wallpaper engine and the picker.
+
+	static-dirs = ["~/.config/JES/wallpapers/static"]
+	video-dirs = ["~/.config/JES/wallpapers/video"]
+	shader-dirs = ["~/.config/JES/wallpapers/shader"]
+
+	catalog-file = ""
+	catalog-root = ""
+	catalog-public-file = ""
+	catalog-video-file = ""
+
+	video-fps = 0
+	video-vaapi = true
+
+
+[notifications]
+	do-not-disturb = false
+	enable-screenshot-notif = false # Notify after saving a screenshot, even in Do Not Disturb.
+
+
+[launcher]
+	change-shader = "~/.config/JES/shaders/rain.jes.comp" # Optional launcher backdrop shader.
+
+	picture = false # Use the image below instead of the shader.
+	picture-path = ""
+
+
+[other]
+	monitor-corners = true # Draw screen-corner decorations.
+
+
+[plugins]
+	enabled = true
+
+	directory = "~/.config/JES/plugins/"
+	config = "~/.config/JES/plugins.toml" # Plugin registry; relative paths start beside config.toml.
+
+	enable-folders = true # Allow unpacked plugins.
+
+[CoreAura]
+	enabled = true
+
+	kernel-priority-max = 3 # 0–7; 3 includes error and more severe messages.
+
+	services = ["pipewire", "wireplumber", "networkmanager"] # systemd units to watch.
+
+	resource-poll-interval-sec = 3 # CPU/GPU sampling interval in seconds (1–60).
+	cpu-threshold-percent = 85 # Mark CPU overload at this percentage.
+	gpu-threshold-percent = 85 # Mark GPU overload at this percentage.
+
+	dedup-window-sec = 30 # Ignore repeated kernel messages inside this interval.
+
+	enable-notif-glif = true # Flash a screen-edge glyph for notifications.

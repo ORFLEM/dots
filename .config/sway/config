@@ -6,32 +6,22 @@ set $screenPicker Home
 #--- ПЕРЕМЕННЫЕ -----------------------------------------------------------------------
 set $term foot
 set $filemanager dolphin
-set $menu jes-cli toggleLaunch
+set $jes jes-cli
 
 #--- АВТОСТАРТ ------------------------------------------------------------------------
 exec --no-startup-id kwalletd6
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
-exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+exec sh -c "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP; systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user restart espanso"
 
-exec openrgb --profile orflem
-# exec_always fcitx5 -d --replace
 exec mpd-mpris
 
-exec chromium
-exec Telegram
-# exec boxflat
-# exec steam
-# exec qbittorrent-nox
-exec foot rmpc
-
-exec jes-cli start-daemon
+exec $jes start-daemon
 exec ~/.config/sway/opacity-changer.sh
 
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 exec mkdir -p ~/Screenshots
 
-exec_always ~/.config/sway/persway_start.sh
+exec ~/.config/sway/persway_start.sh
 
 #--- ДЕКОРАЦИИ ------------------------------------------------------------------------
 corner_radius 10
@@ -43,15 +33,15 @@ blur_passes 4
 blur_radius 1
 blur_noise 0.15
 blur_saturation 0.35
-blur_brightness 0.65
-animation_duration_ms 100
+blur_brightness 0.75
+animation_duration_ms 250
 
 shadows off
 shadows_on_csd off
 shadow_blur_radius 10
 shadow_color #2b4f6f
 
-default_dim_inactive 0.35
+default_dim_inactive 0.0
 dim_inactive_colors.unfocused #181818ff
 dim_inactive_colors.urgent #752110ff
 
@@ -101,19 +91,19 @@ layer_effects "gtk-layer-shell" {
     blur_xray disable;
     blur_ignore_transparent enable;
 }
-layer_effects "quickshell" {
+layer_effects "jes-bar" {
     blur enable;
     blur_xray disable;
     blur_ignore_transparent enable;
 }
-layer_effects "power" {
+layer_effects "jes-power" {
     blur enable;
     blur_xray disable;
     blur_ignore_transparent enable;
 }
 
 #--- МОНИТОРЫ -------------------------------------------------------------------------
-output * mode 3440x1440@144Hz
+output DP-3 mode 3440x1440@144Hz
 
 #--- ВВОД -----------------------------------------------------------------------------
 input type:keyboard {
@@ -135,7 +125,7 @@ input type:pointer {
 # Приложения
 bindsym --to-code $mod+q      exec $term
 bindsym --to-code $mod+Return exec $term
-bindsym --to-code $mod+d      exec $menu
+bindsym --to-code $mod+d      exec $jes toggleLaunch
 bindsym --to-code $mod+e      exec $filemanager
 
 # Закрыть окно
@@ -171,29 +161,29 @@ bindsym $mod+minus       scratchpad show
 bindsym --to-code $mod+Shift+r reload
 
 # Выход
-bindsym --to-code $mod+m exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
+bindsym --to-code $mod+Shift+m exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
 
 # Power menu / дашборд
-bindsym --to-code $mod+p exec jes-cli togglePower
-# bindsym --to-code $mod+l exec eww open --toggle dashboard
-bindsym --to-code $mod+w exec jes-cli reload-daemon
+bindsym --to-code $mod+p exec $jes togglePower
+bindsym --to-code $mod+w exec $jes reload-daemon
 
 # Медиа
-bindsym Alt+F9  exec pamixer -t
-bindsym Alt+F10 exec pamixer -d 5
-bindsym Alt+F11 exec pamixer -i 5
-bindsym Alt+F12 exec jes-cli togglePLayer
-bindsym --to-code --locked Control+slash  exec playerctl play-pause
-bindsym --to-code --locked Control+period exec playerctl next
-bindsym --to-code --locked Control+comma  exec playerctl previous
+bindsym --locked Mod1+F9  exec pamixer -t
+bindsym --locked Mod1+F10 exec pamixer -d 5
+bindsym --locked Mod1+F11 exec pamixer -i 5
+bindsym Mod1+F12 exec $jes togglePlayer
+bindsym --locked Mod1+Escape exec $jes prev-player
+bindsym --locked Mod1+F1 exec $jes next-player
+bindsym --locked Mod1+F2 exec $jes prev
+bindsym --locked Mod1+F3 exec $jes next
+bindsym --locked Mod1+F4 exec $jes play-pause
 
 # Яркость
-bindsym --locked Mod1+Prior exec sh -c "jes-cli brightness-up"
-bindsym --locked Mod1+Next exec sh -c "jes-cli brightness-down"
-
+bindsym --locked Mod1+Prior exec $jes brightness-up
+bindsym --locked Mod1+Next  exec $jes brightness-down
 
 # Скриншоты (оригинальный рабочий вариант)
-bindsym $screenPicker exec sh -c 'pkill -f ~/.config/sway/opacity-changer.sh && jes-cli screenpicker && ~/.config/sway/opacity-changer.sh'
+bindsym $screenPicker exec $jes screenpicker
 bindsym --locked Shift+$screenPicker exec sh -c "grim - | tee ~/Screenshots/$(date +%Y-%m-%d_%H-%M-%S)_fullscreen.png | wl-copy"
 
 # Colorpicker
@@ -232,6 +222,9 @@ bindsym --whole-window $mod+button4 exec ~/.config/sway/workspace-nav.sh prev
 bindsym --whole-window $mod+button5 exec ~/.config/sway/workspace-nav.sh next
 bindsym $mod+Mod1+Left  exec ~/.config/sway/workspace-nav.sh prev
 bindsym $mod+Mod1+Right exec ~/.config/sway/workspace-nav.sh next
+bindsym $mod+Mod1+Up move container to output up
+bindsym $mod+Mod1+Down move container to output down
+
 
 # Переместить окно на воркспейс
 bindsym $mod+Shift+1 move container to workspace number 1
@@ -317,7 +310,7 @@ for_window [app_id="zoom"] {
     opacity 1.0
     blur disable
 }
-for_window [title="Картинка в картинке"] {
+for_window [title="(?i)^(Картинка в картинке|picture.in.picture)$"] {
     opacity 1.0
     floating enable
     sticky enable

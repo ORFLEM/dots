@@ -1,0 +1,44 @@
+let [ JES.spectralium as S ] in
+
+view Panel(width, height, pad, gap, font) {
+    let mode = settings["view"] ? settings["view"] : "jwindow"
+    let tileLabel = settings["tileLabel"] ? settings["tileLabel"] : "test tile"
+    let rawTileSize = settings["tileSize"] ? settings["tileSize"] : 22
+    let tileSize = rawTileSize < 8 ? 8 : rawTileSize > 48 ? 48 : rawTileSize
+    let tileBg = settings["tileBg"] ? settings["tileBg"] : "accent"
+    let tw = tileSize * 6 > width - 2 * pad ? width - 2 * pad : tileSize * 6
+    let th = tileSize * 2 > 60 ? tileSize * 2 : 60
+    let fit = width - 2 * pad
+    let line = font + gap
+    let bottom = height - pad - 3 * line
+    S.Rectangle(width: width, height: height, color: "bg2", opacity: 0.65, depth: 1) {
+        S.Text(text: "API Test", size: font + 1, bold: true, width: fit, max_lines: 1,
+            place: { x: pad, y: pad })
+        if mode == "aura" {
+            let wells = ["bg1", "bg2", "font", "fontDark", "accent", "accent2"]
+            let w = (fit - 2 * gap) / 3
+            for i in [0, 1, 2, 3, 4, 5] key i {
+                let x = i < 3 ? i : i - 3
+                let y = i < 3 ? 0 : 1
+                S.Rectangle(width: w, height: 36, color: wells[i], opacity: 1, radius: 5,
+                    place: { x: pad + x * (w + gap), y: 3 * pad + font + y * (56 + gap) })
+                S.Text(text: wells[i], size: font, width: w, max_lines: 1,
+                    place: { x: pad + x * (w + gap), y: 3 * pad + font + 38 + y * (56 + gap) })
+            }
+        } else {
+            if mode == "jwindow" {
+                S.Rectangle(width: tw, height: th, color: tileBg, depth: 2,
+                    place: { x: (width - tw) / 2, y: (height - th) / 2 }) {
+                    S.Text(text: tileLabel, color: "fontDark", bold: true, size: tileSize,
+                        align: "center", width: tw, max_lines: 1, place: { x: 0, y: (th - tileSize) / 2 })
+                }
+            }
+            S.Text(text: "tileLabel = " + tileLabel, size: font - 2, width: fit, max_lines: 1,
+                place: {x: pad, y: bottom})
+            S.Text(text: "tileSize = " + tileSize, size: font - 2, width: fit, max_lines: 1,
+                place: {x: pad, y: bottom + line})
+            S.Text(text: "tileBg = " + tileBg, size: font - 2, width: fit, max_lines: 1,
+                place: {x: pad, y: bottom + 2 * line})
+        }
+    }
+}

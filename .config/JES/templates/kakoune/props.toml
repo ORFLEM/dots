@@ -1,0 +1,4 @@
+enabled = true
+file = "hex_steel.kak"
+outputs = ["~/.config/kak/colors/hex_steel.kak"]
+after-load = ["/bin/sh", "./kakoune-theme-reload.sh", "all"]

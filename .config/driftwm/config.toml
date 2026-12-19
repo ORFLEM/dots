@@ -4,17 +4,13 @@ window_placement = "cursor"
 
 autostart = [
   "jes-cli start-daemon",
-  "Telegram",
-  "chromium",
   "wl-paste --type text --watch cliphist store",
   "wl-paste --type image --watch cliphist store",
   "mkdir -p ~/Screenshots",
-  "openrgb --profile orflem",
   "mpd-mpris",
   "kwalletd6",
   "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
   "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
-  "systemctl --user restart espanso"
 ]
 
 [env]
@@ -76,12 +72,11 @@ cursor_zone = 0.0          # cursor edge-pan activation zone (px) — kept small
 #                             # (false = keep current zoom, pan only)
 
 [snap]
-# enabled = true               # magnetic edge snapping during window drag
-# gap = 12.0                   # gap between snapped windows (canvas px)
-# distance = 24.0              # activation threshold (screen px from edge)
-# break_force = 32.0           # screen px past snap to break free
-# same_edge = false            # also snap same edges (left-to-left, top-to-top)
-# edge_center = false          # also snap edge midpoints (centers align along the moved axis)
+enabled = true               # magnetic edge snapping during window drag
+gap = 6.0                   # gap between snapped windows (canvas px)
+outer_gap = 6.0
+distance = 24.0              # activation threshold (screen px from edge)
+break_force = 32.0           # screen px past snap to break free
 
 [decorations]
 bg_color = "#2b2b2b"           # title bar background (default: dark gray)
@@ -139,6 +134,7 @@ transparent_shader = true
 "mod+Shift+m" = "spawn swaynag -t warning -m 'Exit driftwm?' -B 'Yes' 'pkill driftwm'"
 
 # --- Power menu / дашборд ---
+"mod+l" = "spawn jes-cli lockScreen"
 "mod+p" = "spawn jes-cli togglePower"
 "mod+Alt+f" = "spawn jes-cli toggleJwindow"
 "mod+m" = "spawn jes-cli toggleMap"
@@ -161,7 +157,7 @@ transparent_shader = true
 "Alt+Next"= "spawn jes-cli brightness-down"
 
 # --- Скриншоты ---
-"Home" = "spawn sh -c 'jes-cli screenpicker'"
+"Home" = "spawn jes-cli screenpicker"
 "Shift+Home" = "spawn sh -c 'grim - | tee ~/Screenshots/$(date +%Y-%m-%d_%H-%M-%S)_fullscreen.png | wl-copy'"
 # "Ctrl+Home" = "spawn driftwm msg screenshot window -o | wl-copy"  # альтернатива – скриншот окна
 

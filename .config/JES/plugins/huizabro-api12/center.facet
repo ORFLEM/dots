@@ -1,0 +1,45 @@
+let [ JES.spectralium as S ] in
+
+view System(width, height, pad, gap, font) {
+    let line = font + gap
+    let fit = width - 2 * pad
+    S.Rectangle(width: width, height: height, color: "bg2", opacity: 0.66, depth: 1) {
+        S.Text(text: "Система", bold: true, size: font, width: fit, max_lines: 1, place: { x: pad, y: pad })
+        S.Text(text: "CPU: " + system.cpu, size: font - 1, width: fit, max_lines: 1, place: { x: pad, y: pad + line })
+        S.Text(text: "Память: " + system.memory, size: font - 1, width: fit, max_lines: 1, place: { x: pad, y: pad + 2 * line })
+        S.Text(text: "Аптайм: " + system.uptime, size: font - 1, width: fit, max_lines: 1, place: { x: pad, y: pad + 3 * line })
+        if height > 105 {
+            S.Button(tag: "details", label: "Подробнее", depth: 1, width: 92, height: 24,
+                place: { x: width - 92 - pad, y: height - pad - 24 }, on_click: openTab("about"))
+        }
+    }
+}
+
+view Palette(width, height, pad, gap, font) {
+    let a = (width - 2 * pad - 2 * gap) / 3
+    let b = (height - 2 * pad - font - 4 * gap) / 3
+    S.Rectangle(width: width, height: height, color: "bg2", opacity: 0.66, depth: 1) {
+        S.Text(text: settings["tileLabel"] ? settings["tileLabel"] : "Color Aura", bold: true, size: font, width: width / 2, max_lines: 1,
+               place: { x: pad, y: pad })
+        if copied != "" {
+            S.Text(text: "Скопировано " + copied, size: font - 1, width: width / 2 - pad,
+                   max_lines: 1, align: "end", place: { x: width / 2, y: pad })
+        }
+        if a > 30 && b > 13 {
+            for swatch in palette key swatch.role {
+                let col = swatch.column
+                let row = swatch.row
+                let badge = b > 25 ? 16 : 8
+                S.Button(tag: swatch.role, color: "bg1", depth: 1, width: a, height: b,
+                         place: { x: pad + col * (a + gap), y: pad + font + 2 * gap + row * (b + gap) },
+                         on_click: copyColor(swatch.role)) {
+                    S.Rectangle(width: badge, height: badge, radius: 3, color: swatch.role, opacity: 1,
+                                place: { x: 5, y: (b - badge) / 2 })
+                    S.Text(text: a > 105 ? swatch.name + "  " + swatch.hex : swatch.name,
+                           size: font - 2, width: a - badge - 13, max_lines: 1,
+                           place: { x: badge + 9, y: (b - font) / 2 })
+                }
+            }
+        }
+    }
+}

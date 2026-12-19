@@ -1,0 +1,4 @@
+enabled = true
+file = "firefox-spectralium.css"
+outputs = ["~/.local/state/JES_external/current/firefox-spectralium.css", "~/.local/share/firefox-spectralium/clean-profile/chrome/spectralium.css"]
+after-load = ["/run/current-system/sw/bin/python3", "./publish.py"]

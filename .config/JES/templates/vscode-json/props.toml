@@ -1,0 +1,3 @@
+enabled = true
+file = "vscode-colors.json"
+outputs = ["~/.local/state/JES_external/current/vscode-colors.json", "~/.cache/spectralium/vscode-colors.json"]

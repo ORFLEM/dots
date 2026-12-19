@@ -1,0 +1,306 @@
+// --- Window & Basic Colors ---
+windowBg: {{ background1.hex }};
+windowFg: {{ font.hex }};
+windowBgOver: {{ background1.hex | mix:backgroundAlt1:45 }};
+windowBgRipple: {{ backgroundAlt1.hex | mix:font:10 }};
+windowFgOver: {{ font.hex }};
+windowSubTextFg: {{ font.hex | mix:background1:22 }};
+windowSubTextFgOver: {{ font.hex }};
+windowBoldFg: {{ font.hex }};
+windowBoldFgOver: {{ font.hex }};
+windowBgActive: {{ accent.hex }};
+windowFgActive: {{ fontDark.hex }};
+windowActiveTextFg: {{ accent.hex }};
+windowShadowFg: #0000005c;
+windowShadowFgFallback: {{ backgroundAlt1.hex }};
+shadowFg: {{ font.hex }}33;
+slideFadeOutBg: #0000003c;
+slideFadeOutShadowFg: #0000005c;
+imageBg: {{ backgroundAlt1.hex }};
+imageBgTransparent: #ffffff;
+
+// --- Buttons ---
+activeButtonBg: {{ accent.hex }};
+activeButtonBgOver: {{ accent.hex }}e6;
+activeButtonBgRipple: {{ accent.hex }}cc;
+activeButtonFg: {{ fontDark.hex }};
+activeButtonFgOver: {{ fontDark.hex }};
+activeButtonSecondaryFg: {{ fontDark.hex }};
+activeButtonSecondaryFgOver: {{ fontDark.hex }};
+activeLineFg: {{ accent.hex }};
+activeLineFgError: #dca3a3;
+lightButtonBg: {{ backgroundAlt1.hex }};
+lightButtonBgOver: {{ backgroundAlt1.hex | mix:background1:40 }};
+lightButtonBgRipple: {{ backgroundAlt1.hex | mix:font:10 }};
+lightButtonFg: {{ accent.hex }};
+lightButtonFgOver: {{ accent.hex }};
+attentionButtonFg: #dca3a3;
+attentionButtonFgOver: #421a1e;
+attentionButtonBgOver: #dca3a3;
+attentionButtonBgRipple: #dca3a3;
+
+// --- Menus ---
+menuBg: {{ background1.hex }};
+menuBgOver: {{ background1.hex | mix:backgroundAlt1:45 }};
+menuBgRipple: {{ backgroundAlt1.hex | mix:font:15 }};
+menuIconFg: {{ font.hex | mix:background1:22 }};
+menuIconFgOver: {{ accent.hex }};
+menuSubmenuArrowFg: {{ font.hex | mix:background1:22 }};
+menuFgDisabled: {{ font.hex | mix:background1:22 }};
+menuSeparatorFg: {{ backgroundAlt1.hex | mix:font:24 }};
+
+// --- Scrollbars & Inputs ---
+scrollBarBg: {{ accent.hex }};
+scrollBarBgOver: {{ accent.hex | mix:font:12 }};
+scrollBg: {{ backgroundAlt1.hex | mix:font:16 }};
+scrollBgOver: {{ backgroundAlt1.hex | mix:font:25 }};
+smallCloseIconFg: {{ font.hex | mix:background1:22 }};
+smallCloseIconFgOver: {{ font.hex }};
+radialFg: {{ font.hex }};
+radialBg: #00000056;
+placeholderFg: {{ font.hex | mix:background1:22 }};
+placeholderFgActive: {{ accent.hex }};
+inputBorderFg: {{ backgroundAlt1.hex | mix:font:24 }};
+filterInputBorderFg: {{ accent.hex }};
+checkboxFg: {{ accent.hex }};
+sliderBgInactive: {{ backgroundAlt1.hex | mix:font:16 }};
+sliderBgActive: {{ accent.hex }};
+tooltipBg: {{ backgroundAlt1.hex | mix:font:15 }};
+tooltipFg: {{ font.hex }};
+tooltipBorderFg: {{ accent.hex }};
+
+// --- Title Bar & Trays ---
+titleBg: {{ background1.hex }};
+titleShadow: #00000003;
+titleButtonFg: {{ font.hex | mix:background1:22 }};
+titleButtonBgOver: {{ backgroundAlt1.hex | mix:background1:40 }};
+titleButtonFgOver: {{ font.hex }};
+titleButtonCloseBgOver: #e81123;
+titleButtonCloseFgOver: #ffffff;
+titleFgActive: {{ font.hex }};
+titleFg: {{ font.hex | mix:background1:22 }};
+trayCounterBg: {{ accent.hex }};
+trayCounterBgMute: {{ font.hex | mix:background1:22 }};
+trayCounterFg: {{ fontDark.hex }};
+trayCounterBgMacInvert: #ffffff;
+trayCounterFgMacInvert: #ffffff01;
+
+// --- Box & Overlays ---
+layerBg: #0000007f;
+cancelIconFg: {{ font.hex | mix:background1:22 }};
+cancelIconFgOver: {{ font.hex }};
+boxBg: {{ background1.hex }};
+boxTextFg: {{ font.hex }};
+boxTextFgGood: {{ accent.hex }};
+boxTextFgError: #dca3a3;
+boxTitleFg: {{ font.hex }};
+boxSearchBg: {{ background1.hex }};
+boxTitleAdditionalFg: {{ font.hex | mix:background1:22 }};
+boxTitleCloseFg: {{ font.hex | mix:background1:22 }};
+boxTitleCloseFgOver: {{ font.hex }};
+membersAboutLimitFg: #dca3a3;
+
+// --- Contacts & Intro ---
+contactsBg: {{ background1.hex }};
+contactsBgOver: {{ backgroundAlt1.hex | mix:background1:40 }};
+contactsNameFg: {{ font.hex }};
+contactsStatusFg: {{ font.hex | mix:background1:22 }};
+contactsStatusFgOver: {{ font.hex | mix:background1:22 }};
+contactsStatusFgOnline: {{ accent.hex }};
+photoCropFadeBg: #0000007f;
+photoCropPointFg: #ffffff7f;
+introBg: {{ background1.hex }};
+introTitleFg: {{ font.hex }};
+introDescriptionFg: {{ font.hex | mix:background1:22 }};
+introCoverTopBg: {{ accent.hex }};
+introCoverBottomBg: {{ backgroundAlt1.hex }};
+introCoverIconsFg: {{ accent.hex }};
+introCoverPlaneTrace: {{ accent.hex }}69;
+introCoverPlaneInner: {{ accent.hex }};
+introCoverPlaneOuter: {{ backgroundAlt1.hex }};
+introCoverPlaneTop: #ffffff;
+
+// --- Dialogs (Chat list) ---
+dialogsMenuIconFg: {{ font.hex | mix:background1:22 }};
+dialogsMenuIconFgOver: {{ accent.hex }};
+dialogsBg: {{ backgroundAlt1.hex }};
+dialogsNameFg: {{ font.hex }};
+dialogsChatIconFg: {{ font.hex }};
+dialogsDateFg: {{ font.hex | mix:background1:22 }};
+dialogsTextFg: {{ font.hex | mix:background1:22 }};
+dialogsTextFgService: {{ accent.hex }};
+dialogsDraftFg: #dca3a3;
+dialogsVerifiedIconBg: {{ accent.hex }};
+dialogsVerifiedIconFg: {{ fontDark.hex }};
+dialogsSendingIconFg: {{ font.hex | mix:background1:22 }};
+dialogsSentIconFg: {{ accent.hex }};
+dialogsUnreadBg: {{ accent.hex }};
+dialogsUnreadBgMuted: {{ font.hex | mix:background1:22 }};
+dialogsUnreadFg: {{ fontDark.hex }};
+dialogsBgOver: {{ backgroundAlt1.hex | mix:background1:40 }};
+dialogsNameFgOver: {{ font.hex }};
+dialogsChatIconFgOver: {{ font.hex }};
+dialogsDateFgOver: {{ font.hex }};
+dialogsTextFgOver: {{ font.hex }};
+dialogsTextFgServiceOver: {{ accent.hex }};
+dialogsDraftFgOver: #dca3a3;
+dialogsVerifiedIconBgOver: {{ accent.hex }};
+dialogsVerifiedIconFgOver: {{ fontDark.hex }};
+dialogsSendingIconFgOver: {{ font.hex }};
+dialogsSentIconFgOver: {{ accent.hex }};
+dialogsUnreadBgOver: {{ accent.hex }};
+dialogsUnreadBgMutedOver: {{ font.hex | mix:background1:22 }};
+dialogsUnreadFgOver: {{ fontDark.hex }};
+dialogsBgActive: {{ backgroundAlt1.hex | mix:font:10 }};
+dialogsNameFgActive: {{ font.hex }};
+dialogsChatIconFgActive: {{ font.hex }};
+dialogsDateFgActive: {{ font.hex }};
+dialogsTextFgActive: {{ font.hex }};
+dialogsTextFgServiceActive: {{ font.hex }};
+dialogsDraftFgActive: {{ font.hex }};
+dialogsVerifiedIconBgActive: {{ font.hex }};
+dialogsVerifiedIconFgActive: {{ backgroundAlt1.hex | mix:font:10 }};
+dialogsSendingIconFgActive: {{ font.hex }}99;
+dialogsSentIconFgActive: {{ font.hex }};
+dialogsUnreadBgActive: {{ selectionInk.hex }};
+dialogsUnreadBgMutedActive: {{ font.hex | mix:background1:22 }};
+dialogsUnreadFgActive: {{ selection.hex }};
+searchedBarBg: {{ background1.hex }};
+searchedBarFg: {{ font.hex | mix:background1:22 }};
+topBarBg: {{ background1.hex }};
+emojiPanBg: {{ background1.hex }};
+emojiPanCategories: {{ background1.hex }};
+emojiPanHeaderFg: {{ font.hex }};
+emojiPanHeaderBg: {{ background1.hex }};
+
+// --- History (Chat) ---
+historyTextInFg: {{ font.hex }};
+historyTextOutFg: {{ fontDark.hex }};
+historyFileNameInFg: {{ font.hex }};
+historyFileNameOutFg: {{ fontDark.hex }};
+historyOutIconFg: {{ fontDark.hex }};
+historyOutIconFgSelected: {{ selectionInk.hex }};
+historyLinkInFg: {{ accent.hex }};
+historyLinkOutFg: {{ accent.hex }};
+historyTextInFgSelected: {{ selectionInk.hex }};
+historyTextOutFgSelected: {{ selectionInk.hex }};
+historyFileNameInFgSelected: {{ selectionInk.hex }};
+historyFileNameOutFgSelected: {{ selectionInk.hex }};
+historyIconFgInverted: {{ fontDark.hex }};
+historySendingOutIconFg: {{ fontDark.hex }};
+historySendingInIconFg: {{ font.hex | mix:background1:22 }};
+historySendingInvertedIconFg: #ffffffc8;
+historyUnreadBarBg: {{ background1.hex }};
+historyUnreadBarBorder: {{ backgroundAlt1.hex | mix:font:10 }};
+historyUnreadBarFg: {{ accent.hex }};
+
+// Peer Colors (Multi-color names in groups)
+historyPeer1NameFg: #dca3a3;
+historyPeer1UserpicBg: #dca3a3;
+historyPeer2NameFg: #b5cda3;
+historyPeer2UserpicBg: #b5cda3;
+historyPeer3NameFg: #e3c9a3;
+historyPeer3UserpicBg: #e3c9a3;
+historyPeer4NameFg: #8cb3d9;
+historyPeer4UserpicBg: #8cb3d9;
+historyPeer5NameFg: #d3b0d0;
+historyPeer5UserpicBg: #d3b0d0;
+historyPeer6NameFg: #9fc5c4;
+historyPeer6UserpicBg: #9fc5c4;
+historyPeerUserpicFg: {{ backgroundAlt1.hex }};
+
+// Messages
+msgInBg: {{ backgroundAlt1.hex }};
+msgInBgSelected: {{ selection.hex }};
+msgOutBg: {{ accent2.hex }};
+msgInShadow: #00000000;
+msgInShadowSelected: #00000000;
+msgOutShadow: #00000000;
+msgOutShadowSelected: #00000000;
+msgOutBgSelected: {{ selection.hex }};
+msgSelectOverlay: {{ backgroundAlt1.hex | mix:font:24 }}cc;
+msgInDateFg: {{ font.hex | mix:background1:22 }};
+msgInDateFgSelected: {{ selectionInk.hex }};
+msgOutDateFg: {{ fontDark.hex }};
+msgOutDateFgSelected: {{ selectionInk.hex }};
+msgServiceBg: {{ background1.hex }};
+msgServiceFg: {{ font.hex }};
+msgInReplyBarColor: {{ accent.hex }};
+msgOutReplyBarColor: {{ accent.hex }};
+msgInMonoFg: {{ accent.hex }};
+msgOutMonoFg: {{ fontDark.hex }};
+
+// Files & Media
+msgFileInBg: {{ accent.hex }};
+msgFileInBgOver: {{ accent.hex }};
+msgFileOutBg: {{ backgroundAlt1.hex }};
+historyFileInRadialFg: {{ fontDark.hex }};
+historyFileOutRadialFg: {{ accent.hex }};
+msgWaveformInActive: {{ accent.hex }};
+msgWaveformInInactive: {{ accent.hex | mix:backgroundAlt1:65 }};
+msgWaveformOutActive: {{ fontDark.hex }};
+msgWaveformOutInactive: {{ fontDark.hex | mix:accent2:60 }};
+
+// --- Compose Area ---
+historyComposeAreaBg: {{ background1.hex }};
+historyComposeAreaFg: {{ font.hex }};
+historyComposeIconFg: {{ font.hex | mix:background1:22 }};
+historyComposeIconFgOver: {{ accent.hex }};
+historySendIconFg: {{ accent.hex }};
+historySendIconFgOver: {{ accent.hex }};
+historyReplyBg: {{ background1.hex }};
+historyReplyIconFg: {{ accent.hex }};
+historyReplyCancelFg: {{ font.hex | mix:background1:22 }};
+
+// --- SideBar (Main Menu) ---
+sideBarBg: {{ backgroundAlt1.hex }};
+sideBarBgActive: {{ backgroundAlt1.hex | mix:font:10 }};
+sideBarBgRipple: {{ accent.hex }}33;
+sideBarTextFgActive: {{ accent.hex }};
+sideBarIconFgActive: {{ accent.hex }};
+sideBarBadgeBg: {{ accent.hex }};
+sideBarBadgeBgMuted: {{ font.hex | mix:background1:22 }};
+sideBarBadgeFg: {{ fontDark.hex }};
+sideBarTextFg: {{ font.hex | mix:background1:22 }};
+sideBarIconFg: {{ font.hex | mix:background1:22 }};
+
+// --- Media View ---
+mediaviewBg: {{ background1.hex }};
+mediaviewFileBg: {{ background1.hex }};
+mediaviewFileNameFg: {{ font.hex }};
+mediaviewMenuBg: {{ background1.hex }};
+mediaviewMenuFg: {{ font.hex }};
+mediaviewPlaybackActive: {{ accent.hex }};
+mediaviewPlaybackInactive: {{ backgroundAlt1.hex | mix:font:16 }};
+
+
+// --- Telegram Desktop 7.4.4: explicit controls and states ---
+historyPinnedBg: {{ background1.hex }};
+historyComposeButtonBg: {{ background1.hex }};
+filterInputActiveBg: {{ background1.hex }};
+filterInputInactiveBg: {{ backgroundAlt1.hex }};
+historyComposeButtonBgOver: {{ background1.hex | mix:backgroundAlt1:45 }};
+msgServiceBgSelected: {{ selection.hex }};
+msgOutServiceFg: {{ fontDark.hex }};
+mediaviewPlaybackProgressFg: {{ font.hex }};
+historyComposeAreaFgService: {{ font.hex }};
+msgFileThumbLinkOutFg: {{ accent.hex }};
+historyLinkInFgSelected: {{ selectionInk.hex }};
+historyLinkOutFgSelected: {{ selectionInk.hex }};
+msgInServiceFgSelected: {{ selectionInk.hex }};
+msgOutServiceFgSelected: {{ selectionInk.hex }};
+msgInMonoFgSelected: {{ selectionInk.hex }};
+msgOutMonoFgSelected: {{ selectionInk.hex }};
+msgInReplyBarSelColor: {{ selectionInk.hex }};
+msgOutReplyBarSelColor: {{ selectionInk.hex }};
+historyScrollBarBg: {{ accent.hex }};
+mediaPlayerActiveFg: {{ accent.hex }};
+mediaviewPlaybackActiveOver: {{ accent.hex }};
+mediaviewPipPlaybackActive: {{ accent.hex }};
+historyScrollBarBgOver: {{ accent.hex | mix:font:12 }};
+historyScrollBg: {{ backgroundAlt1.hex | mix:font:16 }};
+mediaPlayerInactiveFg: {{ backgroundAlt1.hex | mix:font:16 }};
+mediaviewPipPlaybackInactive: {{ backgroundAlt1.hex | mix:font:16 }};
+historyScrollBgOver: {{ backgroundAlt1.hex | mix:font:25 }};
+mediaPlayerDisabledFg: {{ backgroundAlt1.hex | mix:font:25 }};
+mediaviewPlaybackInactiveOver: {{ backgroundAlt1.hex | mix:font:25 }};

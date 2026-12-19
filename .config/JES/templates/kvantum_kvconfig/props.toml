@@ -1,0 +1,3 @@
+enabled = true
+file = "spectralium.kvconfig"
+outputs = ["~/.local/state/JES_external/current/spectralium.kvconfig", "~/.config/Kvantum/spectralium/spectralium.kvconfig"]

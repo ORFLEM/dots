@@ -1,0 +1,111 @@
+[bell]
+system=yes
+notify=yes
+urgent=yes
+
+[cursor]
+blink=no
+style=block
+
+[key-bindings]
+clipboard-copy=Control+Shift+c
+clipboard-paste=Control+Shift+v
+
+[main]
+dpi-aware=no
+font=Mononoki Nerd Font Propo:size=13
+initial-color-theme=dark
+pad=7x7
+resize-by-cells=no
+shell=bash
+term=foot
+
+[mouse]
+hide-when-typing=yes
+
+[scrollback]
+lines=15000
+
+[colors-dark]
+alpha=1.0
+# ФОН — ОСТАВЛЯЕМ (Spectralium с фильтрами)
+background={{ dark.background1.hex_stripped }}
+
+# ТЕКСТ (Zenburn)
+foreground={{ dark.font.hex_stripped }}
+
+# ОСНОВНЫЕ ЦВЕТА (Zenburn)
+regular0=3f3f3f
+regular1=dca3a3
+regular2=b5cda3
+regular3=e3c9a3
+regular4=8cb3d9
+regular5=d3b0d0
+regular6=9fc5c4
+regular7=dcdccc
+
+# ЯРКИЕ ЦВЕТА (Zenburn)
+bright0=4f4f4f
+bright1=dca3a3
+bright2=b5cda3
+bright3=e3c9a3
+bright4=8cb3d9
+bright5=d3b0d0
+bright6=9fc5c4
+bright7=dcdccc
+
+# DIM — ОСТАВЛЯЕМ КАК ЕСТЬ (они уже жёсткие)
+dim0=45475A 
+dim1=F38BA8 
+dim2=A6E3A1 
+dim3=F9E2AF 
+dim4=89B4FA 
+dim5=F5C2E7 
+dim6=94E2D5 
+dim7=BAC2DE 
+
+# ВЫДЕЛЕНИЕ — ОСТАВЛЯЕМ (Spectralium с фильтрами)
+selection-background={{ dark.selection.hex_stripped }}
+selection-foreground={{ dark.selectionInk.hex_stripped }}
+
+[colors-light]
+alpha=1.0
+# ФОН — ОСТАВЛЯЕМ (Spectralium с фильтрами)
+background={{ light.background1.hex_stripped }}
+
+# ТЕКСТ (Zenburn)
+foreground={{ light.font.hex_stripped }}
+
+# ОСНОВНЫЕ ЦВЕТА (Zenburn)
+regular0=30343b
+regular1=a43e3e
+regular2=4d6838
+regular3=7c5926
+regular4=316394
+regular5=864b81
+regular6=3e6766
+regular7=626243
+
+# ЯРКИЕ ЦВЕТА (Zenburn)
+bright0=4c5059
+bright1=a43e3e
+bright2=4d6838
+bright3=7c5926
+bright4=316394
+bright5=864b81
+bright6=3e6766
+bright7=626243
+
+# DIM — ОСТАВЛЯЕМ КАК ЕСТЬ (они уже жёсткие)
+dim0=30343b 
+dim1=ca1547 
+dim2=297623 
+dim3=87600a 
+dim4=0a5de5 
+dim5=bb1f90 
+dim6=1f7365 
+dim7=5063a7 
+
+# ВЫДЕЛЕНИЕ — ОСТАВЛЯЕМ (Spectralium с фильтрами)
+selection-background={{ light.selection.hex_stripped }}
+selection-foreground={{ light.selectionInk.hex_stripped }}

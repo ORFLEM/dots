@@ -1,0 +1,16 @@
+let [ JES.spectralium as S ] in
+
+view Launcher(width, height, pad, gap, font) {
+    let bw = (width - 2 * pad - gap) / 2
+    let bh = 30
+    S.Rectangle(width: width, height: height, color: "bg2", opacity: 0.66, depth: 1) {
+        S.Text(text: "Bonsai Chat", size: font, bold: true, width: width - 2 * pad,
+               max_lines: 1, place: { x: pad, y: pad })
+        if height > 65 {
+            S.Button(tag: "chat", label: "Чат", depth: 1, width: bw, height: bh,
+                     place: { x: pad, y: height - pad - bh }, on_click: openTab("addon:BonsaiChat/chat"))
+            S.Button(tag: "watch", label: "Наблюдение", depth: 1, width: bw, height: bh,
+                     place: { x: pad + bw + gap, y: height - pad - bh }, on_click: openTab("addon:BonsaiChat/watch"))
+        }
+    }
+}

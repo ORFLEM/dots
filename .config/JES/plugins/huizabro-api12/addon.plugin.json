@@ -1,0 +1,74 @@
+{
+  "api": 1,
+  "enabled": true,
+  "jwindow": {
+    "title": "API Test 1.2",
+    "source": "jwindow.facet",
+    "view": "Panel"
+  },
+  "launcher": {
+    "title": "Wallhaven",
+    "placeholder": "Поиск обоев на Wallhaven…",
+    "search_url": "https://wallhaven.cc/search?q={query}&categories=111&purity=100&ratios=16x9%2C16x10",
+    "rows": [
+      {
+        "label": "Открыть Wallhaven",
+        "url": "https://wallhaven.cc/"
+      }
+    ]
+  },
+  "osd": {
+    "events": true
+  },
+  "name": "huizabro-api12",
+  "required_settings": [
+    "view",
+    "tileLabel",
+    "tileSize",
+    "tileBg"
+  ],
+  "api_version": "1.2.0",
+  "bar": {
+    "widgets": [
+      {
+        "id": "popup-demo",
+        "text": "API 1.2",
+        "icon": "≡",
+        "live": true,
+        "on_click": {
+          "action": "toggle_popup"
+        },
+        "popup": {
+          "title": "Huizabro 1.2",
+          "lines": [
+            "Запусти test-api12.py"
+          ]
+        }
+      },
+      {
+        "id": "live-demo",
+        "text": "Live",
+        "icon": "󰕓",
+        "live": true,
+        "max_width": 112,
+        "on_click": {
+          "action": "toggle_jwindow",
+          "target": "main"
+        }
+      },
+      {
+        "id": "audio-demo",
+        "icon": "♫",
+        "text": "Audio demo",
+        "max_width": 112,
+        "samples": [
+          "Paused",
+          "Playing a long demo track",
+          "Muted"
+        ],
+        "interval_seconds": 3
+      }
+    ]
+  },
+  "uuid": "0b847cb9-20b2-43a7-96ca-e352b421b7de"
+}

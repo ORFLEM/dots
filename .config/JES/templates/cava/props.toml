@@ -1,0 +1,3 @@
+enabled = true
+file = "your-theme"
+outputs = ["~/.local/state/JES_external/current/your-theme"]

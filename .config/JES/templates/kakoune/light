@@ -1,0 +1,71 @@
+# hex_steel x spectralium — Kakoune
+# Muted contrast variant; original Spectralium UI retained.
+try %{ remove-hooks global hex-steel-cursor }
+set-face global Default rgb:5c6162,default
+set-face global comment rgb:695e5a
+set-face global constant rgb:895239
+set-face global value rgb:895239
+set-face global number rgb:895239
+set-face global builtin rgb:7a575a
+set-face global function rgb:5e615c
+set-face global method rgb:835353
+set-face global macro rgb:8c4f4f
+set-face global keyword rgb:526365
+set-face global control_flow rgb:4a6561
+set-face global operator rgb:536362
+set-face global punctuation rgb:556363
+set-face global string rgb:516364+i
+set-face global regex rgb:516364
+set-face global type rgb:4a6561+b
+set-face global module rgb:526365+b
+set-face global variable rgb:5c6162
+set-face global identifier rgb:5c6162
+set-face global parameter rgb:546364
+set-face global field rgb:635f5f
+set-face global attribute rgb:8a5050
+set-face global label rgb:5c6162
+set-face global meta rgb:6f5c59
+set-face global error rgb:b52d00+b
+set-face global StatusLine rgb:5c6162
+set-face global StatusLineMode rgb:635f5f
+set-face global StatusLineInfo rgb:5c6162
+set-face global StatusLineValue rgb:b42b30
+set-face global Prompt rgb:5c6162
+set-face global Whitespace rgb:635f5f
+set-face global BufferPadding rgb:635f5f
+set-face global documentation rgb:eceae9,rgb:41707d+i
+set-face global comment_doc documentation
+set-face global string_escape rgb:895239
+set-face global enum rgb:895239
+set-face global special rgb:8c4f4f
+set-face global Information rgb:5c6162
+set-face global MatchingChar rgb:f23672,rgb:0e0e0d+b
+set-face global StatusCursor rgb:0e0e0d,rgb:d4d987
+evaluate-commands %sh{ printf '%s\n' 'set-face global MenuForeground rgb:606420,rgb:{{ backgroundAlt1.hex }}' | tr -d '#' }
+set-face global MenuBackground rgb:5c6162
+evaluate-commands %sh{ printf '%s\n' 'set-face global LineNumbers rgb:635f5f,rgb:{{ backgroundAlt1.hex_stripped }}' | tr -d '#' }
+evaluate-commands %sh{ printf '%s\n' 'set-face global LineNumberCursor rgb:606420,rgb:{{ backgroundAlt1.hex_stripped }}' | tr -d '#' }
+evaluate-commands %sh{ printf '%s\n' 'set-face global LineNumbersWrapped rgb:635f5f,rgb:{{ backgroundAlt1.hex_stripped }}' | tr -d '#' }
+evaluate-commands %sh{ printf '%s\n' 'set-face global PrimarySelection rgb:{{ selectionInk.hex_stripped }},rgb:{{ selection.hex }}' | tr -d '#' }
+evaluate-commands %sh{ printf '%s\n' 'set-face global SecondarySelection rgb:{{ selectionInk.hex_stripped }},rgb:{{ selection.hex }}' | tr -d '#' }
+set-face global PrimaryCursor rgb:0e0e0d,rgb:d4d987
+set-face global SecondaryCursor rgb:1d1e1b,rgb:f69c3c
+set-face global PrimaryCursorEol rgb:0e0e0d,rgb:d4d987
+set-face global SecondaryCursorEol rgb:1d1e1b,rgb:f69c3c
+set-face global DiagnosticError rgb:b52d00+u
+set-face global DiagnosticWarning rgb:7a5b00+u
+set-face global DiagnosticInfo rgb:665f5a+u
+set-face global DiagnosticHint rgb:00649e+u
+set-face global DiffAdded rgb:5f6500
+set-face global DiffRemoved rgb:b52d00
+set-face global DiffChanged rgb:00649e
+set-face global InlayHint rgb:4d525c
+
+hook -group hex-steel-cursor global ModeChange .*:insert %{
+    set-face window PrimaryCursor rgb:ffffff,rgb:f23672
+    set-face window PrimaryCursorEol rgb:ffffff,rgb:f23672
+}
+hook -group hex-steel-cursor global ModeChange insert:.* %{
+    set-face window PrimaryCursor rgb:0e0e0d,rgb:d4d987
+    set-face window PrimaryCursorEol rgb:0e0e0d,rgb:d4d987
+}

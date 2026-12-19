@@ -1,0 +1,12 @@
+--- a/zwwm/src/compositor_server.cpp
++++ b/zwwm/src/compositor_server.cpp
+@@ -1038,7 +1038,8 @@
+       const bool state_changed = x->configured_states != states;
+       x->tile_bounds = bounds;
+       x->content_bounds = assigned;
+-      const bool client_sized = !x->fullscreen && x->floating && x->auto_placed &&
++      // Canvas toplevels choose their initial size, including non-floating windows.
++      const bool client_sized = !x->fullscreen && x->auto_placed &&
+           (x->accepted_width <= 1 || x->accepted_height <= 1);
+       if (!(observer->canvas_frame && x->output == observer->canvas_frame_output))
+         send_configure(x, client_sized ? 0 : static_cast<std::int32_t>(client_content.size.width),

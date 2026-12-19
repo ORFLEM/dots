@@ -1,0 +1,28 @@
+{
+  "checksum": ":)",
+  "wallpaper": {{ wallpaper.json }},
+  "alpha": "100",
+  "special": {
+    "background": "{{ background1.hex }}",
+    "foreground": "{{ font.hex }}",
+    "cursor": "{{ accent.hex }}"
+  },
+  "colors": {
+    "color0": "{{ background1.hex }}",
+    "color1": "#dca3a3",
+    "color2": "#b5cda3",
+    "color3": "#e3c9a3",
+    "color4": "#8cb3d9",
+    "color5": "#d3b0d0",
+    "color6": "#9fc5c4",
+    "color7": "#dcdccc",
+    "color8": "{{ background1.hex | mix:font:27 }}",
+    "color9": "#dca3a3",
+    "color10": "#b5cda3",
+    "color11": "#e3c9a3",
+    "color12": "#8cb3d9",
+    "color13": "#d3b0d0",
+    "color14": "#9fc5c4",
+    "color15": "{{ font.hex }}"
+  }
+}

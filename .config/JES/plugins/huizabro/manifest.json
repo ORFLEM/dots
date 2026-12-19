@@ -1,24 +1,11 @@
 {
-  "api_version": "0.1.1",
+  "api_version": "1.1.0",
   "plugin_version": "1.0",
   "name": "huizabro",
   "api_request": [
-    "launcher",
-    "plugin_center",
-    "osd",
-    "Jwindow"
+    "jwindow",
+    "bar"
   ],
-  "required_settings": [
-      "view",
-      "tileLabel",
-      "tileSize",
-      "tileBg"
-  ],
-  "main_source": "Main.qml",
-  "json_files": {
-    "launcher": "launch_list.json",
-    "plugin_center": "load_list.json",
-    "osd": "osd_list.json",
-    "Jwindow": "Jwindow_list.json"
-  }
+  "main_source": "jwindow.facet",
+  "uuid": "cc2933ab-15bd-42ae-9ec1-024794e13229"
 }

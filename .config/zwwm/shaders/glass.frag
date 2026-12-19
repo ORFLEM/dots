@@ -126,10 +126,12 @@ void main() {
                        backdrop_color(glass_position + shift).b) * glass_tint;
   }
 
-  vec4 color = client + vec4(glass_color, 1.0) * (1.0 - client.a);
+  float client_opacity = clamp(zwwm_opacity, 0.0, 1.0);
+  vec4 color = client * client_opacity +
+      vec4(glass_color, 1.0) * (1.0 - client.a * client_opacity);
   float clip_radius = zwwm_clip_radius;
   float coverage = rounded_rect_coverage(target_pixel_coordinates - zwwm_clip_rect.xy,
                                            zwwm_clip_rect.zw, clip_radius,
                                            rounding_power);
-  fragment_color = color * zwwm_opacity * coverage;
+  fragment_color = color * coverage;
 }

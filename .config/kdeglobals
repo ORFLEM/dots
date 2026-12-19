@@ -27,13 +27,5 @@ widgetStyle=kvantum
 Dialog Size=725,480
 
 [PreviewSettings]
-EnableRemoteFolderThumbnail=false
-MaximumRemoteSize=0
-
-[WM]
-activeBackground=227,229,231
-activeBlend=227,229,231
-activeForeground=35,38,41
-inactiveBackground=239,240,241
-inactiveBlend=239,240,241
-inactiveForeground=112,125,138
+EnableRemoteFolderThumbnail=true
+MaximumRemoteSize=157286400

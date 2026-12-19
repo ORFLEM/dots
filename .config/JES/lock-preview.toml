@@ -1,0 +1,64 @@
+# Центр, ширина и высота содержимого: доли 0…1. AOD всегда на чёрном фоне.
+aod_enabled = true
+background = "wallpapers/video/melancholic-forest-moewalls-com.mp4"
+background_kind = 'video'
+hide_cursor = true
+version = 2
+
+[aod.clock]
+enabled = true
+scale = 1.0
+x = 0.5
+y = 0.44999998807907104
+
+[aod.date]
+enabled = true
+height = 0.11433961987495422
+scale = 1.0
+width = 0.12732619047164917
+x = 0.15157756209373474
+y = 0.94283020496368408
+
+[aod.music]
+enabled = true
+scale = 1.0
+x = 0.5
+y = 0.65377360582351685
+
+[aod.weather]
+enabled = true
+height = 0.11622641235589981
+scale = 1.0
+width = 0.08721923828125
+x = 0.043609619140625
+y = 0.94188684225082397
+
+[glance.clock]
+enabled = true
+scale = 1.0
+x = 0.5
+y = 0.46000000834465027
+
+[glance.date]
+enabled = true
+height = 0.10652892291545868
+scale = 0.75
+width = 0.12430942058563232
+x = 0.062154710292816162
+y = 0.94673556089401245
+
+[glance.music]
+enabled = true
+height = 0.12000001221895218
+scale = 1.0
+width = 0.4414973258972168
+x = 0.5
+y = 0.73169809579849243
+
+[glance.weather]
+enabled = true
+height = 0.10597192496061325
+scale = 0.79999995231628418
+width = 0.085561498999595642
+x = 0.14714747667312622
+y = 0.94701403379440308

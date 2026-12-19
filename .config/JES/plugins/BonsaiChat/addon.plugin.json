@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "enabled": true,
+  "name": "Bonsai Chat",
+  "uuid": "b658671d-e9e1-4b98-88e5-f632e72ffe83",
+  "jwindow": {
+    "tabs": [
+      {
+        "id": "chat",
+        "title": "Чат",
+        "width": 783,
+        "height": 944
+      },
+      {
+        "id": "watch",
+        "title": "Наблюдение",
+        "width": 783,
+        "height": 620
+      }
+    ],
+    "group": "Bonsai Chat",
+    "native_src": "panel.cpp"
+  },
+  "api_version": "1.0.0"
+}

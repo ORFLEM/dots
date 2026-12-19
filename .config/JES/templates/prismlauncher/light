@@ -1,0 +1,21 @@
+{
+  "colors": {
+    "AlternateBase": "{{ backgroundAlt1.hex }}",
+    "Base": "{{ background1.hex }}",
+    "BrightText": "{{ font.hex }}",
+    "Button": "{{ backgroundAlt1.hex }}",
+    "ButtonText": "{{ font.hex }}",
+    "Highlight": "{{ selection.hex }}",
+    "HighlightedText": "{{ selectionInk.hex }}",
+    "Link": "{{ accent.hex }}",
+    "Text": "{{ font.hex }}",
+    "ToolTipBase": "{{ backgroundAlt1.hex }}",
+    "ToolTipText": "{{ font.hex }}",
+    "Window": "{{ background1.hex }}",
+    "WindowText": "{{ font.hex }}",
+    "fadeAmount": 0.5,
+    "fadeColor": "{{ backgroundAlt1.hex }}"
+  },
+  "name": "Spectralium",
+  "widgets": "Fusion"
+}

@@ -4,7 +4,6 @@ MenuBar=Disabled
 UseShortRelativeDates=false
 
 [General]
-DoubleClickViewAction=none
 RememberOpenedTabs=false
 ShowFullPath=true
 ShowStatusBar=FullWidth
@@ -20,22 +19,27 @@ taskbarFont=Mononoki Nerd Font Propo,17,-1,5,50,0,0,0,0,0
 toolBarFont=Mononoki Nerd Font Propo,17,-1,5,50,0,0,0,0,0
 
 [IconsMode]
-IconSize=80
+IconSize=64
 MaximumTextLines=4
 TextWidthIndex=0
+
+[InformationPanel]
+previewsAutoPlay=true
 
 [KFileDialog Settings]
 Places Icons Auto-resize=false
 Places Icons Static Size=22
-
-[UiSettings]
-ColorScheme=qt6ct
+Show Inline Previews=true
+Show Preview=true
 
 [MainWindow]
 MenuBar=Disabled
 
 [PreviewSettings]
-Plugins=appimagethumbnail,audiothumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mltpreview,opendocumentthumbnail,svgthumbnail,ffmpegthumbs
+Plugins=ffmpegthumbnailer,appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mltpreview,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,ffmpegthumbnailer-audio,svgthumbnail,ffmpegthumbs
 
 [Search]
 What=FileContents
+
+[UiSettings]
+ColorScheme=qt6ct

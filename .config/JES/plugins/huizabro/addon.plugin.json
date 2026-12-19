@@ -1,0 +1,178 @@
+{
+  "api": 1,
+  "enabled": true,
+  "jwindow": {
+    "title": "API Test",
+    "source": "jwindow.facet",
+    "view": "Panel"
+  },
+  "launcher": {
+    "title": "Wallhaven",
+    "placeholder": "Поиск обоев на Wallhaven…",
+    "search_url": "https://wallhaven.cc/search?q={query}&categories=111&purity=100&ratios=16x9%2C16x10",
+    "rows": [
+      {
+        "label": "Открыть Wallhaven",
+        "url": "https://wallhaven.cc/"
+      }
+    ]
+  },
+  "osd": {
+    "feeds": [
+      {
+        "id": "mic_volume",
+        "type": "percent",
+        "interval_seconds": 3,
+        "samples": [
+          {
+            "value": 0,
+            "sign": "󰍬"
+          },
+          {
+            "value": 10,
+            "sign": "󰍬"
+          },
+          {
+            "value": 20,
+            "sign": "󰍬"
+          },
+          {
+            "value": 30,
+            "sign": "󰍬"
+          },
+          {
+            "value": 40,
+            "sign": "󰍬"
+          },
+          {
+            "value": 50,
+            "sign": "󰍬"
+          },
+          {
+            "value": 60,
+            "sign": "󰍬"
+          },
+          {
+            "value": 70,
+            "sign": "󰍬"
+          },
+          {
+            "value": 80,
+            "sign": "󰍬"
+          },
+          {
+            "value": 90,
+            "sign": "󰍬"
+          },
+          {
+            "value": 100,
+            "sign": "󰍬"
+          },
+          {
+            "value": 90,
+            "sign": "󰍬"
+          },
+          {
+            "value": 80,
+            "sign": "󰍬"
+          },
+          {
+            "value": 70,
+            "sign": "󰍬"
+          },
+          {
+            "value": 60,
+            "sign": "󰍬"
+          },
+          {
+            "value": 50,
+            "sign": "󰍬"
+          },
+          {
+            "value": 40,
+            "sign": "󰍬"
+          },
+          {
+            "value": 30,
+            "sign": "󰍬"
+          },
+          {
+            "value": 20,
+            "sign": "󰍬"
+          },
+          {
+            "value": 10,
+            "sign": "󰍬"
+          }
+        ]
+      },
+      {
+        "id": "media_status",
+        "type": "text",
+        "interval_seconds": 5,
+        "samples": [
+          {
+            "text": "Playing: Neru - Lost One's Weeping"
+          },
+          {
+            "text": "Paused: Hatsune Miku"
+          },
+          {
+            "text": "Playing: Kasane Teto - TETO"
+          },
+          {
+            "text": "Mute Enabled"
+          }
+        ]
+      }
+    ]
+  },
+  "name": "huizabro",
+  "required_settings": [
+    "view",
+    "tileLabel",
+    "tileSize",
+    "tileBg"
+  ],
+  "api_version": "1.1.0",
+  "bar": {
+    "widgets": [
+      {
+        "id": "live-demo",
+        "text": "Live",
+        "icon": "󰕓",
+        "live": true,
+        "max_width": 112,
+        "on_click": {
+          "action": "toggle_jwindow",
+          "target": "main"
+        }
+      },
+      {
+        "id": "audio-demo",
+        "icon": "♫",
+        "text": "Audio demo",
+        "max_width": 112,
+        "samples": [
+          "Paused",
+          "Playing a long demo track",
+          "Muted"
+        ],
+        "interval_seconds": 3
+      },
+      {
+        "id": "queue-demo",
+        "icon": "≡",
+        "text": "Queue demo",
+        "max_width": 150,
+        "samples": [
+          "1 queued",
+          "12 queued",
+          "120 queued for playback"
+        ],
+        "interval_seconds": 5
+      }
+    ]
+  },
+  "uuid": "cc2933ab-15bd-42ae-9ec1-024794e13229"
+}

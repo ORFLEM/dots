@@ -1,0 +1,84 @@
+themes {
+    spectralium {
+        text_unselected {
+            base "#dcdccc"
+            background "{{ backgroundAlt1.hex }}"
+            emphasis_0 "{{ accent.hex }}"
+            emphasis_1 "#b5cda3"
+            emphasis_2 "#e3c9a3"
+            emphasis_3 "#dca3a3"
+        }
+
+        text_selected {
+            base "{{ selectionInk.hex }}"
+            background "{{ selection.hex }}"
+            emphasis_0 "{{ accent.hex }}"
+            emphasis_1 "#b5cda3"
+            emphasis_2 "#e3c9a3"
+            emphasis_3 "#dca3a3"
+        }
+
+        ribbon_unselected {
+            base "#dcdccc"
+            background "{{ background1.hex }}"
+            emphasis_0 "#dcdccc"
+            emphasis_1 "#b5cda3"
+            emphasis_2 "#e3c9a3"
+            emphasis_3 "#dca3a3"
+        }
+
+        ribbon_selected {
+            base "{{ fontDark.hex }}"
+            background "{{ accent.hex }}"
+            emphasis_0 "#dcdccc"
+            emphasis_1 "#b5cda3"
+            emphasis_2 "#e3c9a3"
+            emphasis_3 "#dca3a3"
+        }
+
+        frame_unselected {
+            base "{{ backgroundAlt1.hex }}"
+            background "{{ backgroundAlt1.hex }}"
+            emphasis_0 "#dcdccc"
+            emphasis_1 "#dcdccc"
+            emphasis_2 "#dcdccc"
+            emphasis_3 "#dcdccc"
+        }
+
+        frame_selected {
+            base "{{ accent2.hex }}"
+            background "{{ backgroundAlt1.hex }}"
+            emphasis_0 "#dcdccc"
+            emphasis_1 "#dcdccc"
+            emphasis_2 "#dcdccc"
+            emphasis_3 "#dcdccc"
+        }
+
+        frame_highlight {
+            base "{{ accent.hex }}"
+            background "{{ backgroundAlt1.hex }}"
+            emphasis_0 "#dcdccc"
+            emphasis_1 "#dcdccc"
+            emphasis_2 "#dcdccc"
+            emphasis_3 "#dcdccc"
+        }
+
+        exit_code_success {
+            base "#b5cda3"
+            background "#3f3f3f"
+            emphasis_0 "#b5cda3"
+            emphasis_1 "#b5cda3"
+            emphasis_2 "#b5cda3"
+            emphasis_3 "#b5cda3"
+        }
+
+        exit_code_error {
+            base "#dca3a3"
+            background "#3f3f3f"
+            emphasis_0 "#dca3a3"
+            emphasis_1 "#dca3a3"
+            emphasis_2 "#dca3a3"
+            emphasis_3 "#dca3a3"
+        }
+    }
+}

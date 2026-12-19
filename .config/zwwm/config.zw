@@ -10,17 +10,13 @@ MOD         = "Mod4"
 -- ─── Автостарт (бывший autostart из driftwm) ───────────────────
 exec-sh-on-startup = [
   "jes-cli start-daemon",
-  "Telegram",
-  "chromium",
   "wl-paste --type text --watch cliphist store",
   "wl-paste --type image --watch cliphist store",
   "mkdir -p ~/Screenshots",
-  "openrgb --profile orflem",
   "mpd-mpris",
   "kwalletd6",
   "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
   "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
-  "systemctl --user restart espanso"
 ]
 
 -- ─── Бинды ─────────────────────────────────────────────────────
@@ -37,11 +33,10 @@ bind = $MOD, E, exec, $FILEMANAGER
 -- Окна
 bind = $MOD, C, killactive, ""
 bind = $MOD, space, toggle-fullscreen, ""
-bind = $MOD, F, togglefloating, ""   -- было toggle-pin-to-screen в driftwm
 
 -- Конфиг / выход
 bind = "Mod4+Shift", R, reload, ""
-bind = "Mod4+Shift", M, exit, ""
+bind = "Mod4+Shift", M, exec, "swaynag -t warning -m 'Exit zwwm?' -B 'Yes' 'zwwmctl dispatch exit'"
 -- Вариант с подтверждением, как был swaynag в driftwm:
 -- bind = "Mod4+Shift", M, exec, "swaynag -t warning -m 'Exit zwwm?' -B 'Yes' 'zwwmctl exit'"
 
@@ -67,23 +62,24 @@ bind = Mod1, Prior, exec, "jes-cli brightness-up"
 bind = Mod1, Next,  exec, "jes-cli brightness-down"
 
 -- Скриншоты
-bind = Control, Home, exec, "jes-cli screenpicker"
+bind = , Home, exec, "jes-cli screenpicker"
 bind = Shift, Home, exec, "sh -c 'grim - | tee ~/Screenshots/$(date +%Y-%m-%d_%H-%M-%S)_fullscreen.png | wl-copy'"
 
 -- Колорпикер
 bind = $MOD, N, exec, "hyprpicker -a"
 
--- Фокус: в zwwm нет навигации по направлениям (center-nearest),
--- есть циклический перебор окон — на Tab, как был home-toggle
-bind = $MOD, Tab, focus, ""
+-- Directional focus centers camera. No home-toggle equivalent.
 bind = $MOD, Left,  focus, "left"
 bind = $MOD, Down,  focus, "down"
 bind = $MOD, Up,    focus, "up"
 bind = $MOD, Right, focus, "right"
 
--- Зум канваса колесом (wheel = zoom из driftwm)
+-- Canvas pan: Super+left on background; Super+left on window moves it (native).
+-- Super+middle intentionally unbound: native move cannot be remapped in config.
+bind = "Mod4+Shift", G, movecluster, ""
 bind = $MOD, scrollback, zoomin, ""
 bind = $MOD, scrollforward, zoomout, ""
+-- Zoom locked to 1:1 for diagnosis
 
 -- Теги 1-9 (аналог go-to / воркспейсов)
 bind = $MOD, "1", tag, "1"
@@ -109,34 +105,32 @@ bind = "Mod4+Shift", "9", movetotag, "9"
 
 -- ─── Шейдеры ───────────────────────────────────────────────────
 shaders = {
-  glass = {
+    blur = {
     role = "window"
-    source = "shaders/glass.frag"
+    source = "shaders/black-hole.frag"
     values = {
-      radius = 20
-      rounding_power = 2
-      blur_radius = 2
-      blur_passes = 1
+      radius = 10
+      cell_size = 12
+      edge_width = 100
+      refraction = 42
+      dispersion = 12
+      darkness = 38
+      grain = 5
+      blur_radius = 8
+      blur_passes = 2
       blur_brightness = 100
       blur_contrast = 100
       blur_saturation = 100
-      blur_noise = 1
-      glass_width = 0
-      glass_height = 0
-      glass_radius = 20
-      distortion_depth_per_mille = 250
-      distortion_strength_per_mille = 150
-      chromatic_shift = 7
-      glass_tint_per_mille = 1000
+      blur_noise = 0
     }
   }
+
   border = {
     role = "border"
-    source = "shaders/border.frag"
+    source = "shaders/drift-border.frag"
     values = {
       width = 2
-      radius = 20
-      rounding_power = 2
+      radius = 10
       gradient_colors = ["#303030"]
       focused_gradient_colors = ["#cfcfcf"]
     }
@@ -144,7 +138,7 @@ shaders = {
   -- Порт dot-grid из driftwm (bg.glsl), см. shaders/dotgrid.frag
   background = {
     role = "background"
-    source = "shaders/dotgrid.frag"
+    source = "shaders/drift-dotgrid.frag"
     values = {
       top_color = "#20242b"
       bottom_color = "#13161b"
@@ -158,13 +152,12 @@ animations = {
   enabled = true
   duration-ms = 320
   tag-duration-ms = 360
-  spring = { stiffness = 200 damping = 18 mass-per-mille = 1000 }
   cubic-bezier = { x1 = 220 y1 = 0 x2 = 300 y2 = 1000 }
   open-window = true
-  resize = true
+  resize = false
   close = true
-  open-scale-per-mille = 900
-  close-scale-per-mille = 800
+  open-scale-per-mille = 1000
+  close-scale-per-mille = 1000
   open-offset-px = 0
   close-offset-px = 0
   tag-scale-per-mille = 1000
@@ -177,8 +170,10 @@ layout = {
   default = "endless-canvas"
   master-count = 1
   master-ratio = 60
-  outer-gap = 16
-  inner-gap = 12
+  outer-gap = 6
+  inner-gap = 6
+  min-zoom-per-mille = 250
+  max-zoom-per-mille = 1350
   smart-gaps = false
 }
 
@@ -220,7 +215,10 @@ environment = {
 -- Глобальное стекло + прозрачность (opacity 0.85 из driftwm)
 rule = {
   match = { app-id = "*" }
-  set = { glass = true opacity = 85 }
+  set = {
+    window-shader = "blur"
+    opacity = 85
+  }
 }
 
 -- Picture-in-Picture: без блюра, непрозрачный (как в driftwm)
@@ -228,3 +226,8 @@ rule = {
 --   match = { title = "*Picture-in-Picture*" }
 --   set = { floating = true glass = false blur = false opacity = 100 }
 -- }
+
+rule = { match = { title = "Picture-in-Picture" } set = { opacity = 100 } }
+bind = Mod4, F8, exec, "notify-send F8_OK"
+bind = Mod4, u, exec, "notify-send LOWER_OK"
+bind = Mod4, I, exec, "notify-send UPPER_OK"

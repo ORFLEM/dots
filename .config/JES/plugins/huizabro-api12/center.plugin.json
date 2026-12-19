@@ -1,0 +1,34 @@
+{
+  "api": 1,
+  "enabled": true,
+  "permissions": [
+    "clipboard.palette",
+    "jwindow.open"
+  ],
+  "tiles": [
+    {
+      "id": "system",
+      "title": "Система",
+      "source": "center.facet",
+      "view": "System",
+      "colSpan": 1,
+      "rowSpan": 2,
+      "order": 10
+    },
+    {
+      "id": "palette",
+      "title": "Color Aura",
+      "source": "center.facet",
+      "view": "Palette",
+      "colSpan": 3,
+      "rowSpan": 3,
+      "order": 30
+    }
+  ],
+  "name": "huizabro-api12",
+  "required_settings": [
+    "tileLabel"
+  ],
+  "api_version": "1.2.0",
+  "uuid": "0b847cb9-20b2-43a7-96ca-e352b421b7de"
+}

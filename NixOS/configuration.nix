@@ -2,8 +2,8 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./happ-nixos/happ-module.nix
-    ./JES.nix
+    ./modules/happ/happ-module.nix
+    ./browser-spectralium.nix
   ];
 
   # ============================================================
@@ -14,12 +14,22 @@
     ICON_THEME = "Tela-nord";
     QS_ICON_THEME = "Tela-nord";
     QT_QPA_PLATFORMTHEME = "qt6ct";
+    QT_QPA_GENERIC_PLUGINS = "jesqt-live";
+    QT_PLUGIN_PATH = [
+      "/home/orflem/.local/share/JES/qt-live/plugins"
+      "/run/current-system/sw/lib/qt-6/plugins"
+    ];
     GDK_BACKEND = "wayland";
     NIXOS_OZONE_WL = "1";
     TERMINAL = "foot";
+    LD_LIBRARY_PATH = [ "/run/current-system/sw/lib/pipewire" ];
   };
 
-  services.jes.enable = true;
+  environment.pathsToLink = [ "share/thumbnailers" ];
+
+  # programs.jes.enable = true;
+
+  security.polkit.enable = true;
 
   # Moza Racing udev rules
   services.udev.packages = [
@@ -28,8 +38,8 @@
       KERNEL=="hidraw*", ATTRS{idVendor}=="346e", MODE="0666", TAG+="uaccess"
     '')
   ];
-  
-  environment.etc."xdg/menus/applications.menu".source = 
+
+  environment.etc."xdg/menus/applications.menu".source =
     "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
   # ============================================================
@@ -39,22 +49,31 @@
     allowUnfree = true;
     rocmSupport = true;
   };
- 
+
   nix.settings = {
     auto-optimise-store = true;
     max-jobs = "auto";
   };
-   
-  environment.systemPackages = 
+
+  environment.systemPackages =
     # STABLE
     (with pkgs; [
       logmein-hamachi
       amnezia-vpn
 
+      # JES
+      jes-shell
+
       # GUI — Творчество и медиа
-      blender
+      (blender.overrideAttrs (old: {
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ makeWrapper ];
+        postInstall = (old.postInstall or "") + ''
+          wrapProgram $out/bin/blender \
+            --prefix LD_PRELOAD : ${rocmPackages.rocm-comgr}/lib/libamd_comgr.so.3
+        '';
+      }))
       inkscape
-      krita
+      (krita.overrideAttrs (old: {buildInputs = old.buildInputs ++ [ kdePackages.qtstyleplugin-kvantum ];}))
       gmic
       obsidian
       (mpv.override { scripts = with pkgs.mpvScripts; [ mpris ]; })
@@ -71,11 +90,19 @@
       kdePackages.kwallet
       kdePackages.kwallet-pam
       kdePackages.kwalletmanager
+      kdePackages.polkit-kde-agent-1
       kdePackages.ksshaskpass
       kdePackages.qt6ct
       kdePackages.qtstyleplugin-kvantum
-      # kdePackages.plasma-browser-integration
-      # kdePackages.kio
+      kdePackages.kdegraphics-thumbnailers  # Для PDF, PSD, Blender и др.
+      kdePackages.kimageformats             # Дополнительные форматы изображений
+      kdePackages.qtimageformats            # Поддержка WebP, TIFF и т.д.
+      kdePackages.kio
+      kdePackages.kio-extras
+      libappimage                           # Для миниатюр AppImage
+      icoutils                              # Для миниатюр .ico и .exe
+      ffmpeg-headless
+      ffmpegthumbnailer
 
       # GUI — Офис и документы
       libreoffice-qt6-fresh
@@ -84,6 +111,7 @@
       # GUI — Разработка
       arduino-ide
       avalonia-ilspy
+      chatgpt
 
       # GUI — Сеть и мессенджеры
       # deltachat-desktop
@@ -104,7 +132,6 @@
       qalculate-qt
       tuigreet
       nmgui
-      hyprlock
       lxqt.pavucontrol-qt
       pcmanfm-qt
       krusader
@@ -113,6 +140,7 @@
 
       # CLI — Редакторы
       helix
+      kakoune
       neovim
       micro
 
@@ -130,11 +158,14 @@
       sass
       sqlite
 
+      # CLI - виртуалка
+      qemu
+
       # CLI — Android & Mobile
       android-tools
-      adb-sync
+      better-adb-sync
       adbtuifm
-      adbfs-rootless
+      fuse3
       scrcpy
       tigervnc
       sshfs
@@ -166,6 +197,11 @@
       (python314.withPackages (ps: with ps; [
          tkinter-gl
          mutagen
+         requests
+         trafilatura
+         beautifulsoup4
+         httpx
+         pydantic
        ]))
 
       # Сеть и VPN
@@ -188,6 +224,7 @@
       slurp
       wl-clipboard
       wf-recorder
+      wlr-randr
 
       # Повседневные утилиты
       appimage-run
@@ -201,7 +238,6 @@
       fastfetch
       jq
       lsd
-      mdcat
       mdr
       pipes
       w3m
@@ -238,11 +274,6 @@
       # Виртуализация
       distrobox
 
-      # iOS
-      libimobiledevice
-      ifuse
-      ideviceinstaller
-
       # Темы и иконки
       gsettings-desktop-schemas
       gnome-themes-extra
@@ -255,20 +286,22 @@
       libsecret
 
       brightnessctl
-    ]) 
-    
+    ])
+
     # UNSTABLE
     ++ (with unstablePkgs; [
       telegram-desktop
       element-desktop
       (ungoogled-chromium.override { enableWideVine = true; })
-      discord
+      # discord
+      equibop
       yt-dlp
 
       # CLI
       go
       zig
       llama-cpp-rocm
+      huggingface-cli
 
       # TUI — Игры
       bastet
@@ -278,17 +311,18 @@
       # Wayland & Sway
       hyprpicker
       inputs.persway.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+      inputs.nix-hermes.packages.${pkgs.stdenv.hostPlatform.system}.default
     ])
 
     # NUR
     ++ (with pkgs.nur.repos; [
       lonerOrz.linux-wallpaperengine
-      sn0wm1x.naiveproxy-bin
       guoard.hiddify
     ]);
 
   programs.kdeconnect.enable = true;
-  
+
   programs.obs-studio = {
     enable = true;
     plugins = with pkgs.obs-studio-plugins; [
@@ -303,6 +337,12 @@
     enableUserGroup = true;   # по умолчанию true
     enableUdevRules = false;   # по умолчанию true
 
+  };
+
+  # -------- hermes agent --------------------------------------
+  services.hermes-agent = {
+    enable = true;
+    # addToSystemPackages = true;
   };
 
   # ============================================================
@@ -328,9 +368,14 @@
     enable = true;
     xwayland.enable = true;
   };
-  
+
   xdg.portal = {
     enable = true;
+    wlr.enable = true;
+    wlr.settings.screencast = {
+      chooser_type = "simple";
+      chooser_cmd = "${pkgs.slurp}/bin/slurp -f 'Monitor: %o' -or";
+    };
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
       xdg-desktop-portal-wlr
@@ -342,28 +387,12 @@
   # ];
 
   # ============================================================
-  # INPUT & NETWORK SERVICES
-  # ============================================================
-  services.espanso = {
-    enable = true;
-    package = pkgs.espanso-wayland;
-  };
-
-  services.yggdrasil = {
-    enable = true;
-    settings.Peers = [
-      "tls://ygg-msk-1.averyan.ru:8362"
-      "tls://x-mow-0.sergeysedoy97.ru:65534"
-    ];
-  };
-
-  # ============================================================
   # USER & HOME-MANAGER
   # ============================================================
   users.users.${userConfig.username} = {
     isNormalUser = true;
     description = "${userConfig.description}";
-    extraGroups = [ "networkmanager" "wheel" "dialout" "input" "plugdev" "storage" "i2c" "usbmux" "adbusers" "ydotool" ];
+    extraGroups = [ "hermes" "networkmanager" "wheel" "dialout" "input" "plugdev" "storage" "i2c" "usbmux" "adbusers" "ydotool" "render" "video" "corectrl" ];
     packages = with pkgs; [];
   };
 
@@ -385,13 +414,14 @@
 
       services.mpd = {
         enable = true;
-        musicDirectory = "${home.homeDirectory}/music/";
+        musicDirectory = "/home/${userConfig.username}/music";
+
         extraConfig = ''
           audio_output {
-            type "alsa"
-            name "Alsa"
-            mixer_type "software"
+            type "pipewire"
+            name "PipeWire"
           }
+
           replaygain "off"
         '';
       };
@@ -422,7 +452,7 @@
     };
     backupFileExtension = "backup";
   };
-  
+
   # ============================================================
   # AUDIO & BLUETOOTH
   # ============================================================
@@ -431,7 +461,9 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    package = unstablePkgs.pipewire;
     wireplumber.enable = true;
+    wireplumber.package = unstablePkgs.wireplumber;
     wireplumber.extraConfig = {
       "50-bluez-config" = {
         "monitor.bluez.properties" = {
@@ -439,7 +471,7 @@
           "bluez5.enable-sbc-xq" = true;
           "bluez5.enable-hw-volume" = true;
           "bluez5.codecs" = [ "sbc" "aac" "ldac" ];
-          "bluez5.ldac-quality" = "high";
+          "bluez5.a2dp.ldac.quality" = "hq";
         };
       };
       "10-reset-volume-curve" = {
@@ -454,7 +486,7 @@
             actions = {
               update-props = {
                 # Игнорируем заниженную базу dB из аппаратных драйверов
-                "ignore-db" = true;
+                "api.alsa.ignore-dB" = true;
                 # Выставляем софтверный лимит на честный максимум
                 "volume.max" = 1.0;
               };
@@ -491,7 +523,7 @@
   # ============================================================
   fonts = {
     packages = with pkgs; [
-      iosevka-bin 
+      iosevka-bin
       noto-fonts-cjk-sans
       noto-fonts-monochrome-emoji
       nerd-fonts.mononoki
@@ -516,7 +548,7 @@
   hardware.graphics.enable = true;
   hardware.i2c.enable = true;
 
-  environment.variables.HSA_OVERRIDE_GFX_VERSION = "11.0.0";
+  # environment.variables.HSA_OVERRIDE_GFX_VERSION = "11.0.0";
   hardware.amdgpu.overdrive.enable = true;
 
   services.hardware.openrgb = {
@@ -547,7 +579,7 @@
     enable = true;
     drivers = [ pkgs.pantum-driver ];
   };
-  
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
@@ -585,7 +617,7 @@
         return polkit.Result.YES;
       }
     });
-    
+
     polkit.addRule(function(action, subject) {
       if (action.id == "org.freedesktop.Flatpak.app-install" ||
           action.id == "org.freedesktop.Flatpak.runtime-install" ||
@@ -607,7 +639,7 @@
   services.udev.extraRules = ''
     # i2c ddcutil
     KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0666"
-    
+
     # OpenRGB
     KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess"
     SUBSYSTEM=="usb", MODE="0666", TAG+="uaccess"
@@ -720,28 +752,28 @@
   networking.hostName = "${userConfig.hostname}";
   networking.networkmanager.enable = true;
   hardware.enableRedistributableFirmware = true;
-  
+
   services.happ.enable = true;
   systemd.tmpfiles.rules = [ "L+ /var/lib/dbus/machine-id - - - - /etc/machine-id" ];
-  
+
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1;
     "net.ipv6.conf.all.forwarding" = 1;
   };
-  
+
   networking.firewall = {
     extraPackages = [ pkgs.ipset ];
     enable = true;
     allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
     allowedUDPPortRanges = [ { from = 1714; to = 1764; } ];
-   
+
     extraCommands = ''
       if ! ipset --quiet list upnp; then
         ipset create upnp hash:ip,port timeout 3 || true
       fi
       iptables -A OUTPUT -d 239.255.255.250/32 -p udp -m udp --dport 1900 -j SET --add-set upnp src,src --exist || true
       iptables -A nixos-fw -p udp -m set --match-set upnp dst,dst -j nixos-fw-accept || true
-          
+
       # Minecraft (локальная сеть)
       iptables -A nixos-fw -p tcp --dport 25565 -s 192.168.2.0/24 -j nixos-fw-accept || true
       iptables -A nixos-fw -p udp --dport 25565 -s 192.168.2.0/24 -j nixos-fw-accept || true
@@ -753,11 +785,11 @@
       iptables -A nixos-fw -o tun1 -j nixos-fw-accept || true
       iptables -A nixos-forward -i tun+ -j nixos-fw-accept || true
       iptables -A nixos-forward -o tun+ -j nixos-fw-accept || true
-  
+
       # Прокси Throne
       iptables -A nixos-fw -p tcp --dport 2080 -s 192.168.2.0/24 -j nixos-fw-accept || true
       iptables -A nixos-fw -p tcp --dport 1080 -s 192.168.2.0/24 -j nixos-fw-accept || true
-      
+
       # Маркировка трафика
       iptables -t mangle -A OUTPUT -p udp --dport 19241 -j MARK --set-mark 68 || true
       iptables -I nixos-fw 1 -p udp --dport 19241 -j ACCEPT || true
@@ -767,7 +799,7 @@
       iptables -A nixos-fw -p udp --dport 1420 -s 192.168.2.0/24 -j nixos-fw-accept || true
     '';
   };
-   
+
   programs.amnezia-vpn.enable = true;
 
   # ============================================================

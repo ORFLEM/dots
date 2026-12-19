@@ -1,3 +1,17 @@
 [[language]]
 name = "qml"
 language-servers = []
+
+[[language]]
+name = "facet"
+scope = "source.facet"
+file-types = ["facet"]
+comment-tokens = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 2, unit = " " }
+grammar = "facet" # Имя должно совпадать с названием в [[grammar]]
+
+[[grammar]]
+name = "facet"
+source = { path = "/путь/к/вашей/грамматике/tree-sitter-facet" }
+# или source = { git = "https://github.com/ваш-репозиторий/tree-sitter-facet" }

@@ -1,0 +1,139 @@
+# spectralium × hex_steel hybrid
+# Синтаксис и UI-цвета — hex_steel (portalsurfer), фоны — spectralium (динамические).
+
+
+# --- Syntax (hex_steel, verbatim) ---
+
+"comment" = { fg = "comment" }
+"comment.block.documentation" = { bg = "comment_doc", modifiers = ["italic"] }
+"comment.line.documentation" = { bg = "comment_doc", modifiers = ["italic"] }
+
+"constant" = { fg = "t11" }
+"function" = { fg = "t10" }
+"function.method" = { fg = "t7" }
+"function.macro" = { fg = "t7" }
+"keyword.storage.modifier" = { fg = "t7" }
+"keyword.control.import" = { fg = "t8" }
+"keyword.control" = { fg = "t8" }
+"keyword.function" = { fg = "t11" }
+"keyword" = { fg = "t6" }
+"operator" = { fg = "t8" }
+"punctuation" = { fg = "t9" }
+"string" = { fg = "t6", modifiers = ["italic"] }
+"string.regexp" = { fg = "t6" }
+"tag" = { fg = "t4" }
+"type" = { fg = "t8", modifiers = ["bold"] }
+"namespace" = { fg = "t6", modifiers = ["bold"] }
+"variable" = { fg = "t4" }
+"variable.parameter" = { fg = "t6" }
+"variable.other.member" = { fg = "t3" }
+"label" = { fg = "t4" }
+
+"diff.plus" = { fg = "diff_plus" }
+"diff.delta" = { fg = "diff_delta" }
+"diff.delta.moved" = { fg = "diff_delta_moved" }
+"diff.minus" = { fg = "diff_minus" }
+
+"markup.heading" = { fg = "t7" }
+"markup.list" = { fg = "t7" }
+"markup.bold" = { fg = "t4" }
+"markup.italic" = { fg = "t4" }
+"markup.strikethrough" = { fg = "t4", modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "t11", modifiers = ["underlined"] }
+"markup.link.text" = { fg = "t11" }
+"markup.quote" = { fg = "t5" }
+"markup.raw" = { fg = "t4" }
+
+"error" = { fg = "error", modifiers = ["bold"] }
+"warning" = { fg = "warning", modifiers = ["bold"] }
+"info" = { fg = "info", modifiers = ["bold"] }
+"hint" = { fg = "display", modifiers = ["bold"] }
+"special" = { fg = "t7", modifiers = ["bold"] }
+
+"diagnostic.error" = { underline = { color = "error", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "warning", style = "curl" } }
+"diagnostic.info" = { underline = { color = "info", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "display", style = "curl" } }
+
+# --- UI (hex_steel colors + spectralium backgrounds) ---
+
+"ui.background" = { fg = "t4" }
+"ui.background.separator" = { fg = "t3" }
+
+"ui.gutter" = { bg = "{{ backgroundAlt1.hex | darken:2 | set_saturation:7 }}" }
+"ui.gutter.selected" = { bg = "{{ backgroundAlt1.hex | darken:4 | set_saturation:7 }}" }
+"ui.linenr" = { fg = "t3", bg = "{{ backgroundAlt1.hex | darken:2 | set_saturation:7 }}" }
+"ui.linenr.selected" = { fg = "accent_ui", bg = "{{ backgroundAlt1.hex | darken:4 | set_saturation:7 }}" }
+
+"ui.cursor.primary" = { fg = "t1", bg = "highlight_three" }
+"ui.cursor.primary.insert" = { fg = "t2", bg = "highlight" }
+"ui.cursor.primary.select" = { fg = "t2", bg = "highlight_two" }
+"ui.cursor.match" = { fg = "highlight", bg = "t1", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "ruler" }
+"ui.cursorline.secondary" = { bg = "ruler" }
+
+"ui.selection" = { fg = "{{ selectionInk.hex }}", bg = "{{ selection.hex }}" }
+
+"ui.help" = { fg = "t4" }
+"ui.menu" = { fg = "t4" }
+"ui.menu.selected" = { fg = "accent_ui", bg = "{{ backgroundAlt1.hex }}" }
+"ui.popup" = { fg = "t4" }
+"ui.window" = { fg = "t4" }
+
+"ui.statusline" = { fg = "t4" }
+"ui.statusline.inactive" = { fg = "t4" }
+"ui.statusline.normal" = { fg = "t3" }
+"ui.statusline.insert" = { fg = "t3" }
+"ui.statusline.select" = { fg = "highlight", bg = "t4" }
+
+"ui.text" = { fg = "t4" }
+"ui.text.focus" = { fg = "accent_ui", modifiers = ["bold"] }
+
+"ui.virtual.ruler" = { bg = "ruler" }
+"ui.virtual.indent-guide" = { fg = "t3" }
+"ui.virtual.whitespace" = { fg = "t3" }
+"ui.virtual.jump-label" = { fg = "t11", modifiers = ["bold"] }
+"ui.virtual.inlay-hint" = { fg = "hints", modifiers = ["bold"] }
+
+"ui.bufferline" = { fg = "t3" }
+"ui.bufferline.active" = { fg = "t7" }
+
+# --- Palette (hex_steel, verbatim) ---
+
+[palette]
+t1 = "#0e0e0d"
+t2 = "#1d1e1b"
+t3 = "#635f5f"
+t4 = "#5c6162"
+t5 = "#5a6162"
+t6 = "#4b6467"
+t7 = "#b42b30"
+t8 = "#406761"
+t9 = "#4e6464"
+t10 = "#606057"
+t11 = "#ab3909"
+
+highlight = "#f23672"
+highlight_two = "#f69c3c"
+highlight_three = "#d4d987"
+
+selection = "#4a9aa6"
+selection_fg = "#080a0b"
+
+black = "#000000"
+comment = "#725b56"
+comment_doc = "#41707d"
+hints = "#4d525c"
+ruler = "#e0e3e7"
+
+error = "#b52d00"
+warning = "#7a5b00"
+display = "#00649e"
+info = "#665f5a"
+
+diff_minus = "#b52d00"
+diff_delta = "#00649e"
+diff_plus = "#5f6500"
+diff_delta_moved = "#0048bd"
+
+accent_ui = "#556116"

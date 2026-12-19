@@ -1,0 +1,4 @@
+enabled = true
+file = "spectralium.theme"
+outputs = ["~/.local/state/JES_external/current/spectralium.theme"]
+after-load = ["/run/current-system/sw/bin/python3", "./btop-theme-reload.py"]

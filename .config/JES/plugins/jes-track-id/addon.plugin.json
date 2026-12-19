@@ -1,0 +1,18 @@
+{
+  "api": 1,
+  "api_version": "1.0.0",
+  "name": "jes-track-id",
+  "enabled": true,
+  "jwindow": {
+    "native_src": "panel.c",
+    "tabs": [
+      {
+        "id": "tracks",
+        "title": "Track ID",
+        "width": 720,
+        "height": 365
+      }
+    ]
+  },
+  "uuid": "52b8b47d-6765-44fc-88a5-6727f00d4b9b"
+}

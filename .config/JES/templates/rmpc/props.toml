@@ -1,0 +1,3 @@
+enabled = true
+file = "spectralium.ron"
+outputs = ["~/.local/state/JES_external/current/spectralium.ron", "~/.config/rmpc/themes/spectralium.ron"]

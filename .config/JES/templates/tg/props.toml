@@ -1,0 +1,4 @@
+enabled = true
+file = "colors.tdesktop-theme"
+outputs = ["~/.local/state/JES_external/current/colors.tdesktop-theme", "~/tg-theme/colors.tdesktop-theme"]
+after-load = ["/run/current-system/sw/bin/python3", "./telegram-theme-pack.py", "--output", "~/tg-theme/spectralium.tdesktop-theme"]

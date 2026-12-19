@@ -1,0 +1,63 @@
+#version 450
+#define VW_USE_TIME
+#define VW_USE_DATA
+#include <vw/shader.glsl>
+#pragma jes var float patternScale = 3.2
+#pragma jes var float evolutionSpeed = 0.004
+#pragma jes var vec4 accent
+#pragma jes var vec4 dark
+#pragma jes var vec4 mid
+
+vec2 hash2(vec2 p)
+{
+    ivec2 q = ivec2(p);
+    q *= ivec2(1597334673, -482951495);
+    q = ivec2(q.x ^ q.y) * ivec2(1597334673, -482951495);
+    return ((vec2(q) * 2.3283064365386962890625e-10) * 2.0) - vec2(1.0);
+}
+
+float perlin2D(vec2 p)
+{
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = ((f * f) * f) * ((f * ((f * 6.0) - vec2(15.0))) + vec2(10.0));
+    vec2 param = i + vec2(0.0);
+    vec2 ga = hash2(param);
+    vec2 param_1 = i + vec2(1.0, 0.0);
+    vec2 gb = hash2(param_1);
+    vec2 param_2 = i + vec2(0.0, 1.0);
+    vec2 gc = hash2(param_2);
+    vec2 param_3 = i + vec2(1.0);
+    vec2 gd = hash2(param_3);
+    float va = dot(ga, f - vec2(0.0));
+    float vb = dot(gb, f - vec2(1.0, 0.0));
+    float vc = dot(gc, f - vec2(0.0, 1.0));
+    float vd = dot(gd, f - vec2(1.0));
+    return (mix(mix(va, vb, u.x), mix(vc, vd, u.x), u.y) * 0.5) + 0.5;
+}
+
+void main() {
+    ivec2 pixel;
+    vec2 local;
+    if (!vw_begin(pixel, local)) return;
+    vec2 resolution = vw_size();
+    float time = vw_param(0);
+    vec2 px = local;
+    float x = px.x;
+    float y = resolution.y - px.y;
+    float H = resolution.y;
+    float t = (time * evolutionSpeed) * 60.0;
+    vec2 param = vec2((x * 0.008000000379979610443115234375) + (t * 0.119999997317790985107421875), t * 0.070000000298023223876953125);
+    float n = perlin2D(param);
+    vec2 param_1 = vec2(((x * 0.0130000002682209014892578125) - (t * 0.0900000035762786865234375)) + 40.0, t * 0.0500000007450580596923828125);
+    float n2 = perlin2D(param_1);
+    float c1 = y - ((H * 0.550000011920928955078125) + ((H * 0.2199999988079071044921875) * n));
+    float c2 = y - ((H * 0.680000007152557373046875) + ((H * 0.180000007152557373046875) * n2));
+    float vert = smoothstep(H * 0.100000001490116119384765625, H * 0.449999988079071044921875, y) * smoothstep(H, H * 0.60000002384185791015625, y);
+    vec3 col = dark.xyz;
+    col += (((accent.xyz * exp((-abs(c1)) / (H * 0.0900000035762786865234375))) * vert) * 0.85000002384185791015625);
+    col += (((mid.xyz * exp((-abs(c2)) / (H * 0.070000000298023223876953125))) * vert) * 0.5);
+    float distance = vw_rounded_box(local - resolution * 0.5, resolution * 0.5, vw_radius());
+    vw_blend(pixel, vw_premultiply(vec4(col, 1.0), vw_coverage(distance)));
+}
+

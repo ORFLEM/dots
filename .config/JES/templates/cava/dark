@@ -1,0 +1,19 @@
+[color]
+background = 'default'
+foreground = '{{ accent.hex }}'
+
+; gradient = 0
+gradient = 1
+gradient_color_1 = '{{ backgroundAlt1.hex | mix:accent:40 }}'
+gradient_color_2 = '{{ accent.hex }}'
+gradient_color_3 = '{{ selectionInk.hex }}'
+
+horizontal_gradient = 0
+; horizontal_gradient = 1
+horizontal_gradient_color_1 = '{{ backgroundAlt1.hex | mix:accent:40 }}'
+horizontal_gradient_color_2 = '{{ accent.hex }}'
+horizontal_gradient_color_3 = '{{ selectionInk.hex }}'
+horizontal_gradient_color_4 = '{{ accent.hex }}'
+horizontal_gradient_color_5 = '{{ backgroundAlt1.hex | mix:accent:40 }}'
+
+

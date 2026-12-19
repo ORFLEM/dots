@@ -1,0 +1,16 @@
+{{ background1.hex }}
+#dca3a3
+#b5cda3
+#e3c9a3
+#8cb3d9
+#d3b0d0
+#9fc5c4
+#dcdccc
+{{ background1.hex | mix:font:27 }}
+#dca3a3
+#b5cda3
+#e3c9a3
+#8cb3d9
+#d3b0d0
+#9fc5c4
+{{ font.hex }}

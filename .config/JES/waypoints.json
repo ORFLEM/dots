@@ -1,17 +1,17 @@
 [
   {
+    "label": "center",
     "x": 0,
-    "y": 0,
-    "label": "center"
+    "y": 0
   },
   {
+    "label": "games",
     "x": -7900,
-    "y": -4300,
-    "label": "games"
+    "y": -4300
   },
   {
+    "label": "video recorder",
     "x": 4356,
-    "y": -4353,
-    "label": "video recorder"
+    "y": -4353
   }
 ]
